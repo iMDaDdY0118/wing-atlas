@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fb">
+<title>翼览 · 东上航机队图鉴</title>
+<style>*{box-sizing:border-box}
+:root{--navy:#132946;--blue:#185cd2;--muted:#626f84;--border:#e1e6ed;--bg:#f6f8fb;--side:clamp(28px,6vw,108px);--gap:clamp(18px,1.8vw,30px);--radius:23px;color:var(--navy);font-family:Inter,Arial,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100svh}
+a,button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{border:0;background:transparent;padding:0;cursor:pointer}
+a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid #418af5;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+.wrap{width:min(1280px,100% - var(--side)*2);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.bar,.logo,.actions,nav,.headline,.backTitle,.search,.count,.coverLabel,.view,.feature,.featuredTitle,.tileHead,.tileFoot,.detailHead,.backText,.all,.tools,.hint,.spec,.badge,#matches a,#matches span{display:flex;align-items:center}
+.bar{height:78px;justify-content:space-between;position:relative}
+.logo{gap:9px}
+.logo strong{font-size:24px;letter-spacing:1px;font-weight:750}
+.logo>span{color:var(--muted);font-size:14px;letter-spacing:.8px;padding-left:15px;margin-left:6px;border-left:1px solid #d2d9e3;line-height:18px}
+nav{height:100%;gap:42px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav a{color:#58677b;display:grid;place-items:center;height:100%;position:relative;font-size:15px;font-weight:500}
+nav .current{color:var(--blue);font-weight:700}
+nav .current:after{content:'';position:absolute;bottom:-1px;width:28px;height:3px;border-radius:4px;background:var(--blue)}
+.actions{gap:10px}
+button,.go,.back{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:100px;transition:background .2s,color .2s,border-color .2s}
+.actions button,.tools button,.corner button,.back{width:40px;height:40px}
+.actions button{color:#374c68}
+.headline{justify-content:space-between;margin:clamp(26px,4.6vh,58px) 0 clamp(21px,3.2vh,36px);gap:14px}
+h1{font-size:clamp(32px,3.1vw,46px);letter-spacing:.02em;line-height:1.24;font-weight:700}
+.search{gap:11px;position:relative;z-index:3;border:1px solid #dae1eb;padding:0 18px;background:white;border-radius:32px;width:clamp(216px,21vw,310px);height:45px;color:var(--muted)}
+.search:focus-within{border-color:#609bf0;box-shadow:0 0 0 3px #4178f110}
+.search input{background:none;outline:0;border:none;min-width:0;width:100%;font-size:15px;color:var(--navy);height:100%;padding:0}
+.search input::placeholder{color:#788699}
+#matches{position:absolute;top:calc(100% + 8px);right:0;border-radius:16px;width:max(100%,295px);box-shadow:0 14px 30px #172f531f;background:white;border:1px solid var(--border);overflow:auto;max-height:min(50vh,340px);padding:6px}
+#matches a,#matches p{padding:14px 10px;justify-content:space-between;gap:10px;border-radius:9px;color:var(--navy);font-size:14px}
+#matches a:hover,#matches a:focus{background:#edf5ff}
+#matches span{font-size:12px;color:var(--muted);gap:4px}
+.categories,.catalog,.exhibit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.home{padding-bottom:36px}
+.category{position:relative;display:block;isolation:isolate;border-radius:var(--radius);overflow:hidden;background:#396fb6;color:white;aspect-ratio:1.26;box-shadow:0 6px 18px #112a4f0c}
+.narrow{background:#b38d87}
+.category img,.category:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%;z-index:-2;transition:transform .7s cubic-bezier(.22,.65,.3,1)}
+.category:after{content:'';z-index:-1;background:linear-gradient(180deg,#0c213514,transparent 25%,transparent 54%,#10253c20 65%,rgba(7,25,53,.83) 100%)}
+.count{position:absolute;top:5.5%;left:5%;background:#071c3a40;border:1px solid #ffffff66;border-radius:60px;line-height:1;font-size:14px;padding:9px 14px;gap:7px;backdrop-filter:blur(12px);font-weight:500}
+.count svg{transform:rotate(45deg)}
+.coverLabel{position:absolute;inset:auto 6% 7%;justify-content:space-between;align-items:flex-end}
+.coverLabel small{font-size:clamp(11px,1vw,14px);letter-spacing:.2em;font-weight:600;color:#f2f6ff}
+h2{font-size:24px}
+.coverLabel h2{font-size:clamp(32px,2.85vw,44px);letter-spacing:.04em;line-height:1.15;margin-top:8px}
+.go{width:52px;height:52px;border:1.2px solid #fffc;background:#ffffff15;backdrop-filter:blur(8px)}
+.feature{gap:24px;background:linear-gradient(110deg,#e1ecff 0,#f0f5fd 23%,white 50%);border:1px solid #dce4f1;padding:0 32px 0 26px;margin-top:var(--gap);border-radius:19px;min-height:105px;overflow:hidden}
+.preview{display:flex;align-items:center;justify-content:center;height:100px;width:165px}
+.preview img{width:105px;filter:drop-shadow(0 5px 4px #15274b26);transition:transform .35s}
+.preview img+img{margin-left:-24px;width:98px}
+.featuredTitle{gap:13px}
+.featuredTitle b{font-size:23px;letter-spacing:-.4px}
+.badge{font-size:12px;border-radius:6px;background:#e5efff;color:#135cc6;line-height:1.6;font-weight:600;padding:2px 8px;white-space:nowrap}
+.feature p,.tile p,.stageInfo p{color:var(--muted);font-size:15px;line-height:1.45;margin-top:6px}
+.view{margin-left:auto;gap:14px;background:#142d52;color:#fff;font-size:15px;padding:12px 23px;border-radius:50px;transition:.2s}
+.backTitle{gap:18px}
+.back{border:1px solid var(--border);background:white}
+.backTitle em{font-size:15px;font-style:normal;color:var(--muted);margin-top:8px}
+.catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--border);background:white;padding:20px 24px 24px;position:relative;transition:box-shadow .25s,border .25s;scroll-margin:25px}
+.tileHead,.tileFoot{justify-content:space-between;gap:8px}
+.tileHead{font-size:14px;font-weight:500;color:#546882;height:24px}
+.profile{width:100%;aspect-ratio:2.5;object-fit:contain;display:block;min-width:0;filter:drop-shadow(0 8px 6px #25355119);margin:12px auto 20px;transition:transform .4s}
+.tileFoot h2{font-size:clamp(21px,1.8vw,29px);letter-spacing:-.55px}
+.tileFoot p{font-size:14px;margin-top:4px}
+.ready{border-color:#b1ccf7;background:linear-gradient(160deg,#fff 40%,#e7f1ff)}
+.ready .go{color:white;background:var(--blue);width:42px;height:42px;border:none}
+.found{outline:3px solid #386fe8;outline-offset:2px}
+.footnote{color:#748194;font-size:13px;text-align:center;margin:24px 0 32px;line-height:1.6}
+.detailHead{justify-content:space-between;margin:22px 0 18px;gap:12px 20px}
+.choices{display:flex;gap:9px;margin-right:auto}
+.chooser{position:relative;display:flex;align-items:center;min-width:0}
+.chooser select{width:100%;min-width:0;appearance:none;cursor:pointer;line-height:1.3;min-height:40px;border:1px solid #ccdbed;border-radius:12px;background:#fff;color:var(--navy);font:inherit;font-weight:500;font-size:14px;padding:8px 36px 8px 14px}
+.chooser select:hover{border-color:#79a5e9}
+.chooser svg{position:absolute;right:13px;pointer-events:none;transform:rotate(90deg);color:var(--blue)}
+.all,.backText{flex-shrink:0}
+.retry{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;background:var(--navy);font-size:13px;padding:10px 15px;color:white}
+.backText{gap:9px;font-size:16px;font-weight:600}
+.all{gap:10px}
+.all button{background:white;border:1px solid #dce3ed;padding:10px 16px;font-size:14px}
+#playAll{color:white;background:var(--blue);border-color:var(--blue)}
+.exhibit{gap:20px}
+.stage{isolation:isolate;position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid #dfe6f1;background:linear-gradient(125deg,#fff 10%,#f4f7fb 90%);height:clamp(288px,32vh,390px)}
+.plane{grid-column:1/-1;background:linear-gradient(125deg,#f1f6fc,#ccdef2 80%,#c2d7f0);height:clamp(310px,39vh,495px)}
+.spin{position:absolute;inset:0;display:grid;place-items:center;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-4px;overflow:hidden}
+.spin:active{cursor:grabbing}
+.spin :is(img,canvas){position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:translateZ(0) scale(var(--zoom,1))}
+.spin:before{content:'';position:absolute;inset:80% 20% 1%;background:radial-gradient(ellipse,rgba(22,45,77,.16),transparent 69%);pointer-events:none}
+.plane .spin:before{inset:73% 24% 7%;opacity:.6}
+.stageInfo{position:absolute;left:clamp(20px,2.3vw,36px);top:clamp(20px,2.2vw,32px);pointer-events:none;z-index:1}
+.stageInfo h2{font-size:clamp(21px,1.7vw,26px);line-height:1.18}
+.plane .stageInfo h2{font-size:clamp(26px,2.1vw,34px)}
+.spec{gap:10px;font-size:14px;margin-top:16px;flex-wrap:wrap}
+.spec span{border-left:1px solid #b3c1d6;padding-left:10px;line-height:1.1}
+.spec span+span{border:0;padding:0;width:100%;font-size:13px;color:var(--muted)}
+.corner,.tools,.hint{position:absolute;z-index:2}
+.corner{right:16px;top:16px}
+.tools{left:24px;bottom:20px;gap:9px}
+.tools button,.corner button{background:#fffffff0;border:1px solid #183d6d20}
+.hint{right:24px;bottom:25px;gap:7px;color:#435c7d;font-size:13px;pointer-events:none}
+.stage:not(.plane,.large) .spin{left:30%;right:5%}
+.exhibit.seats-1{grid-template-columns:minmax(0,1fr)}
+.seats-1 .stage:not(.plane) .spin{left:0;right:0}
+.seats-1 .stage:not(.plane) .spin:before{left:32%;right:32%}
+@media(min-width:1100px){
+ .stage:not(.plane,.large) .stageInfo{max-width:33%}
+ .seats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .seats-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .seats-3,.seats-4{gap:clamp(12px,1.35vw,20px)}
+}
+@media(min-width:681px) and (max-width:1099px){
+ .seats-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .detailHead{gap:10px 12px}
+ .chooser select{padding-left:11px;padding-right:29px;font-size:13px}
+ .chooser svg{right:9px}
+ .all button{padding:10px 13px}
+}
+dialog{padding:0;border:none;border-radius:24px;color:var(--navy);background:white}
+dialog::backdrop{background:#06192b9c;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+.guide{padding:36px;width:min(90vw,490px)}
+.guide h3{font-size:16px;margin:21px 0 7px}
+.guide p{font-size:14px;line-height:1.75;color:var(--muted)}
+.viewer{width:95vw;max-width:1680px}
+.large{height:90dvh;background:radial-gradient(ellipse at center,#fffe,#d4e2f2);border:0}
+.large .spin{inset:65px 0 60px;touch-action:none}
+.large .spin:before{display:none}
+.large .stageInfo{top:20px}
+.large .stageInfo p,.large .spec{display:none}
+@media(hover:hover){
+ .category:hover img{transform:scale(1.024)}
+ .category:hover .go{background:white;color:var(--navy)}
+ .actions button:hover,.tools button:hover,.corner button:hover,.all button:hover,.back:hover{background:#e6eef8;color:#124aa2}
+ .feature:hover .view,#playAll:hover{background:#0849b1}
+ .feature:hover img{transform:translateY(-3px)}
+ .ready:hover,.feature:hover{border-color:#94b6ef;box-shadow:0 8px 28px #17334f0d}
+ .ready:hover .profile{transform:translateY(-5px)}
+ nav a:hover,.backText:hover{color:var(--blue)}
+}
+
+@media(min-width:1100px) and (max-height:820px){
+ .bar{height:66px}.headline{margin:26px 0 21px}h1{font-size:36px}
+ .category{aspect-ratio:1.43}.feature{min-height:86px}.preview{height:86px}.preview img{width:94px}.preview img+img{width:85px}
+ .detailHead{margin:14px 0}.stage:not(.large){height:265px}.plane:not(.large){height:290px}.footnote{margin-top:15px}
+}
+@media(max-width:1099px){
+ :root{--side:4vw;--radius:19px}
+ .logo>span{display:none}
+ .category{aspect-ratio:1.03}.coverLabel h2{font-size:32px}
+ .go{width:43px;height:43px}
+ .catalog{gap:14px}.tile{padding:17px}
+ .stage:not(.large,.plane){height:330px}
+ .stageInfo,.plane .stageInfo{top:19px;left:21px}
+ .stageInfo p{font-size:14px;margin-top:4px}
+ .spec{font-size:13px;margin-top:8px;gap:7px}
+ .tools{bottom:14px;left:16px}
+ .plane:not(.large) .spin{inset:46px 0 34px}
+ .plane:not(.large){height:clamp(300px,38vw,395px)}
+ .corner{top:14px;right:14px}
+}
+@media(max-width:880px){
+ .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature{padding:0 20px;gap:15px}
+ .preview{width:130px}
+ .preview img{width:93px}.preview img+img{width:84px}
+ .headline{margin:30px 0 22px}
+ nav{gap:28px}.bar{height:68px}
+ .exhibit{gap:14px}
+ .tile{padding:18px 20px}
+ .count{font-size:12px;padding:7px 10px}
+}
+@media(min-width:681px) and (max-width:1099px) and (orientation:portrait){
+ .categories{grid-template-columns:1fr}
+ .category{aspect-ratio:1.78}
+ .category img{object-position:50% 50%}
+ .coverLabel{inset:auto 4.5% 8%}
+ .count{left:4.5%;top:7%}
+ .plane:not(.large){height:46vw}
+ .stage:not(.plane,.large){height:45vw}
+}
+@media(min-width:1100px){
+ .plane:not(.large) .spin{left:9%;right:1%}
+ .plane:not(.large) .spin :is(img,canvas){max-width:94%}
+}
+@media(max-width:680px){
+ :root{--side:4.5vw;--gap:15px;--radius:18px}
+ .bar{height:60px}.logo svg{width:34px;height:30px}.logo{gap:6px}.logo strong{font-size:20px}
+ .logo>span{display:block;font-size:12px;padding-left:10px;margin-left:4px;letter-spacing:0}
+ nav{display:none}.actions{gap:1px}.actions button{width:35px}
+ .headline{margin:22px 0 17px;gap:8px}
+ h1{font-size:27px;letter-spacing:0}
+ .search{width:36%;padding:0 12px;height:37px;gap:7px}
+ .search input{font-size:16px}.search input::placeholder{font-size:13px}.search svg{width:17px}
+ #matches{width:min(335px,90vw)}
+ .categories{grid-template-columns:1fr}
+ .category{aspect-ratio:1.52}.coverLabel h2{font-size:27px;margin-top:4px}
+ .coverLabel small{font-size:10px;letter-spacing:.17em}.coverLabel{inset:auto 5% 7%}
+ .category:after{background:linear-gradient(180deg,#0a173e1c,transparent 30%,transparent 49%,#0a1f44ce 100%)}
+ .category img{object-position:50% 56%}
+ .count{top:6%;padding:6px 10px}
+ .count svg{width:14px;height:14px}
+ .go{width:39px;height:39px}.go svg{width:21px}
+ .feature{min-height:78px;padding:0 12px;gap:9px;border-radius:16px}
+ .feature p{font-size:12px;margin-top:4px}.featuredTitle{gap:7px}.featuredTitle b{font-size:18px}
+ .preview{width:67px;height:76px}.preview img{width:78px}.preview img+img{display:none}
+ .view{padding:8px}.view span{display:none}.badge{font-size:11px;padding:2px 6px}
+ .backTitle{gap:10px}.back{width:34px;height:34px}.backTitle em{display:none}
+ .tile{padding:12px 12px 14px;border-radius:15px}
+ .tileHead{font-size:12px}.tileFoot h2{font-size:clamp(14px,3.9vw,18px);letter-spacing:-.5px}
+ .tileFoot p{font-size:11px}.tileHead .badge{font-size:10px;padding:2px 5px}
+ .ready .go{width:25px;height:25px;flex-shrink:0}.tileFoot p{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}.tileFoot{gap:4px}.tile{min-width:0}.ready .go svg{width:15px}
+ .catalog{gap:12px}.profile{margin:12px 0}
+ .detailHead{margin:15px 0;flex-wrap:wrap;gap:10px 6px}
+ .choices{order:3;width:100%;gap:8px}.chooser{flex:auto}.chooser:has(#airline):not(:only-child){flex:0 0 auto}.chooser select{font-size:13px;border-radius:10px;padding:8px 27px 8px 10px;min-height:38px}.chooser svg{right:9px}
+ .backText{font-size:14px;gap:5px}
+ .all{gap:6px}.all button{padding:9px 11px;font-size:12px;gap:4px}
+ .stageInfo,.plane .stageInfo{top:15px;left:15px}.plane .stageInfo h2{font-size:22px}
+ .stageInfo h2{font-size:18px}
+ .stageInfo p{font-size:12px}
+ .plane:not(.large){height:calc(38vw + 134px)}
+ .plane:not(.large) .spin{inset:57px 0 40px}
+ .plane:not(.large) .spec{margin-top:6px;font-size:12px}
+ .exhibit{gap:12px}
+ .stage:not(.large,.plane){height:calc(44vw + 172px)}
+ .corner{top:9px;right:9px}
+ .tools{left:12px;bottom:12px;gap:7px}
+ .tools button,.corner button{width:35px;height:35px}
+ .hint{right:15px;bottom:18px;font-size:12px;gap:5px}
+ .stage:not(.plane,.large) .tools{left:0;width:100%;justify-content:center}
+ .large .hint{display:none}.large .tools{justify-content:center;left:0;right:0}
+ .footnote{font-size:12px;text-align:left;margin:16px 0 20px}
+ .guide{padding:25px}
+}
+@media(max-width:374px){
+ .preview{display:none}.feature{padding:12px 16px}
+ .catalog{grid-template-columns:1fr}.tile{padding:17px 22px}.tileFoot h2{font-size:21px}
+ .all button{padding:8px 7px}.backText{font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .bar{height:52px}.headline{margin:15px 0}h1{font-size:26px}
+ .categories{grid-template-columns:repeat(2,minmax(0,1fr))}.category{aspect-ratio:1.4}
+ .coverLabel h2{font-size:23px}.count{font-size:11px;padding:5px 9px}.go{width:33px;height:33px}
+ .large{height:95dvh}.large .spin{inset:0}.large .stageInfo h2{font-size:18px}
+ .viewer{max-height:98dvh}
+}
+.focusMode .wrap{width:96%}.focusMode nav,.focusMode .logo>span{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Keep the model clear of the text in the narrower seat cards. */
+@media(max-width:1099px){
+ .exhibit .stage:not(.plane) .stageInfo{inset:17px 18px 15px}
+ .exhibit .stage:not(.plane) .stageInfo h2{margin-right:42px}
+ .exhibit .stage:not(.plane) .spec{position:absolute;left:98px;bottom:1px;min-height:38px;margin-top:0;align-content:center}
+ .exhibit .stage:not(.plane) .spin{inset:73px 0 61px}
+ .seats-3 .stage:not(.plane) .stageInfo{inset:15px}
+ .seats-3 .stage:not(.plane) .stageInfo h2{font-size:19px}
+ .seats-3 .stage:not(.plane) .stageInfo p{font-size:13px}
+ .seats-3 .stage:not(.plane) .spin{inset:72px 0 96px}
+ .seats-3 .stage:not(.plane) .spec{left:0;bottom:43px;gap:5px}
+ .seats-3 .stage:not(.plane) .tools{bottom:10px}
+}
+@media(min-width:1100px){
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane){height:clamp(325px,38vh,420px)}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .stageInfo{inset:18px 19px 14px;max-width:none}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .stageInfo h2{font-size:21px;margin-right:41px}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .stageInfo p{font-size:14px;margin-top:4px}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .spec{position:absolute;left:98px;bottom:1px;min-height:38px;margin-top:0;gap:7px;font-size:13px;align-content:center}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .spin{inset:66px 0 59px}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .tools{left:15px;bottom:14px}
+ .exhibit:is(.seats-3,.seats-4) .stage:not(.plane) .corner{top:12px;right:13px}
+}
+@media(min-width:681px) and (max-width:780px){
+ .detailHead{flex-wrap:wrap}.choices{order:3;width:100%}
+ .exhibit.seats-3 .stage:not(.plane) .stageInfo p{margin-top:16px}
+}
+@media(max-width:680px){
+ .exhibit .stage:not(.plane) .stageInfo{inset:14px 12px 12px}
+ .exhibit .stage:not(.plane) .stageInfo h2{font-size:clamp(15px,4.45vw,18px);margin-right:30px}
+ .exhibit .stage:not(.plane) .stageInfo p{font-size:12px;line-height:1.3;margin-top:10px}
+ .exhibit .stage:not(.plane) .spin{inset:72px 0 99px}
+ .exhibit .stage:not(.plane) .spec{left:0;bottom:45px;font-size:12px;gap:6px;min-height:36px;align-content:start}
+ .exhibit .stage:not(.plane) .spec span+span{font-size:11px}
+ .exhibit .stage:not(.plane) .tools{bottom:12px}
+ .exhibit.seats-3 .stage:last-child{grid-column:1/-1}
+ .exhibit:is(.seats-1,.seats-3) .stage:last-child{height:clamp(235px,58vw,290px)}
+ .exhibit:is(.seats-1,.seats-3) .stage:last-child .spin{inset:8px 6% 8px 35%}
+ .exhibit:is(.seats-1,.seats-3) .stage:last-child .stageInfo{right:55%}
+ .exhibit:is(.seats-1,.seats-3) .stage:last-child .spec{position:static;margin-top:11px}
+ .exhibit:is(.seats-1,.seats-3) .stage:last-child .tools{left:11px;width:auto}
+ .seats-1 .stage:not(.plane) .spin:before{left:12%;right:12%}
+ .exhibit .stage:not(.plane) .corner{top:5px;right:5px}
+}
+@media(max-width:374px){
+ .exhibit .stage:not(.plane) .stageInfo{left:9px;right:9px}
+ .exhibit .stage:not(.plane) .stageInfo h2{font-size:15px}
+ .exhibit .stage:not(.plane) .spec{gap:5px}
+ .chooser select{font-size:12px;padding-left:8px;padding-right:23px}
+ .chooser svg{right:6px}
+}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a href="#home" class="logo" aria-label="翼览 · 返回首页">
+<svg viewBox="0 0 50 40" width="46" height="38" aria-hidden="true"><path fill="#123164" d="M1 11L47 2 23 23 11 23z"/><path fill="#2769e1" d="M14 26L45 9 26 33 19 33Z"/><path fill="#73b9ff" d="M22 36L41 21 32 39H25Z"/></svg>
+<strong>翼览</strong><span>东上航机队图鉴</span></a>
+<nav><a href="#home">首页</a><a href="#wide">宽体客机</a><a href="#narrow">窄体客机</a></nav>
+<div class="actions"><button id="help" aria-label="使用说明" title="使用说明"></button><button id="screen" title="全屏" aria-label="全屏"></button></div>
+</div></header>
+<main id="app" class="wrap"></main>
+<dialog id="popup"></dialog>
+<script>const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};</script>
+<script>const posters={"plane":"covers/plane.webp","business":"covers/business.webp","economy":"covers/economy.webp","aura":"covers/aura.webp","weber":"covers/weber.webp","cirrus":"covers/cirrus.webp","z300":"covers/z300.webp","a333":"covers/a333.webp","evolys":"covers/evolys.webp","xlopen":"covers/xlopen.webp","zbrown":"covers/zbrown.webp","a359":"covers/a359.webp","mu350first":"covers/mu350first.webp","xl":"covers/xl.webp","miq":"covers/miq.webp","pinnacle":"covers/pinnacle.webp","b77w":"covers/b77w.webp","venus":"covers/venus.webp","cirrus2":"covers/cirrus2.webp","b789":"covers/b789.webp","first":"covers/first.webp","b789fm":"covers/b789fm.webp","b789yn":"covers/b789yn.webp","c909":"covers/c909.webp","kky421":"covers/kky421.webp","c919":"covers/c919.webp","comacb":"covers/comacb.webp","comace":"covers/comace.webp","a319":"covers/a319.webp","r4400":"covers/r4400.webp","bl3510":"covers/bl3510.webp","graybiz":"covers/graybiz.webp","gray":"covers/gray.webp","a320":"covers/a320.webp","millennium":"covers/millennium.webp","spectrum":"covers/spectrum.webp","a20n":"covers/a20n.webp","bl3530":"covers/bl3530.webp","jt220b":"covers/jt220b.webp","jt220e":"covers/jt220e.webp","a321":"covers/a321.webp","a321fm":"covers/a321fm.webp","a21n":"covers/a21n.webp","b737":"covers/b737.webp","s6810":"covers/s6810.webp","s5751":"covers/s5751.webp","b737fm":"covers/b737fm.webp","s7070":"covers/s7070.webp","c100":"covers/c100.webp","b737yn":"covers/b737yn.webp","b738":"covers/b738.webp","s6810light":"covers/s6810light.webp","b738fm":"covers/b738fm.webp","recline":"covers/recline.webp","b738yn":"covers/b738yn.webp","kky140":"covers/kky140.webp","b38m":"covers/b38m.webp","b38mfm":"covers/b38mfm.webp","b38myn":"covers/b38myn.webp"};
+// 依据「修正海压1007」的东上航机队图鉴，机队数据截至 2026 年 12 月 21 日。
+// 宽体篇第 2–8 图，窄体篇第 3–14 图。构型编号沿用各图的编号。
+// 同一航司的同一构型可能有多种座椅产品，用航司、构型编号与座椅版本共同区分。
+const fleet = (() => {
+  const MU = '中国东方航空', FM = '上海航空', YN = '东航云南'
+  const suffix = { [MU]: '', [FM]: 'fm', [YN]: 'yn' }
+  const maker = { A: '空客', B: '波音', C: '中国商飞' }
+
+  function model(slug, name, variants) {
+    const totals = [...new Set(variants.map(v => v.total))].sort((a,b) => a-b)
+    return {
+      slug, name, maker: maker[name[0]], seats: totals.join(' / '),
+      variants: variants.map(v => ({
+        ...v, plane: slug === 'a330' ? 'plane' : slug + suffix[v.airline]
+      }))
+    }
+  }
+  function variant(airline, number, total, cabins, version = '', note = '') {
+    return { airline, number, total, cabins, version, note }
+  }
+  function business(asset, type, count, layout, feature = '') {
+    return { key: 'business', name: '公务舱', asset, type, count, layout, feature }
+  }
+  function economy(asset, type, count, layout, feature = '') {
+    return { key: 'economy', name: '经济舱', asset, type, count, layout, feature }
+  }
+  function miniPod(c, y) {
+    return [
+      business('business', 'Collins MiniPod', c, '2-2-2', '斜躺式'),
+      economy('economy', 'Safran 5750', y, '2-4-2', '无个人屏幕')
+    ]
+  }
+  function vantage(c, w, y, layout) {
+    const cabins = [
+      {key:'deluxe', name:'豪华公务舱', asset:'first', type:'Thompson Vantage First', count:4, layout:'1-2-1', feature:'套间'},
+      business('xl', 'Thompson Vantage XL', c, '1-2-1', '带门')
+    ]
+    if (w) cabins.push({key:'premium', name:'超级经济舱', asset:'miq', type:'Collins MiQ', count:w, layout, feature:''})
+    cabins.push(economy('pinnacle', 'Collins Pinnacle', y, '3-3-3'))
+    return cabins
+  }
+  const wide = [
+    model('a330', 'A330-200', [
+      variant(MU, 1, 266, miniPod(24, 242)),
+      variant(MU, 2, 264, [
+        business('aura', 'Safran Aura Lite', 18, '2-2-2', '全平躺'),
+        economy('weber', 'Weber 5751', 246, '2-4-2', '个人屏幕')
+      ]),
+      variant(MU, 3, 264, [
+        business('cirrus', 'Safran Cirrus', 18, '1-2-1', '反鱼骨'),
+        economy('z300', 'Safran Z300', 246, '2-4-2', '个人屏幕')
+      ])
+    ]),
+    model('a333', 'A330-300', [
+      variant(MU, 1, 300, miniPod(38, 262)),
+      variant(MU, 2, 300, [
+        business('evolys', 'STELIA Evolys', 38, '2-2-2', '斜躺式'),
+        economy('z300', 'Safran Z300', 262, '2-4-2', '个人屏幕')
+      ]),
+      variant(MU, 3, 294, [
+        business('xlopen', 'Thompson Vantage XL', 32, '1-2-1', '交错式'),
+        {key:'premium', name:'优选经济舱', asset:'zbrown', type:'Safran Z300', count:32, layout:'2-4-2', feature:'加大间距'},
+        economy('zbrown', 'Safran Z300', 230, '2-4-2')
+      ], '', '公务舱后方的 4 排优选经济舱采用与经济舱相同的座椅，排距更宽。')
+    ]),
+    model('a359', 'A350-900', [
+      variant(MU, 1, 288, vantage(36, 32, 216, '2-4-2').map(c=>c.key==='deluxe'?{...c,asset:'mu350first',feature:'双扇门套间'}:c))
+    ]),
+    model('b77w', 'B777-300ER', [
+      variant(MU, 1, 316, [
+        {key:'first', name:'头等舱套间', asset:'venus', type:'Safran Venus 定制版', count:6, layout:'1-2-1', feature:'全平躺'},
+        business('cirrus2', 'Safran Cirrus II', 52, '1-2-1', '反鱼骨'),
+        economy('zbrown', 'Safran Z300', 258, '3-4-3')
+      ])
+    ]),
+    model('b789', 'B787-9', [
+      variant(MU, 1, 285, vantage(26, 28, 227, '2-3-2')),
+      variant(MU, 2, 319, vantage(26, 0, 289), '', '此构型不设超级经济舱。'),
+      variant(FM, 1, 285, vantage(26, 28, 227, '2-3-2')),
+      variant(YN, 1, 285, vantage(26, 28, 227, '2-3-2'))
+    ])
+  ]
+
+  // 窄体机同款座椅可能由不同航司使用，产品名按各自图中标注。
+  const names = {
+    jt220b: '航宇嘉泰 JT220B', jt220e: '航宇嘉泰 JT220E', kky140: '航宇嘉泰 KKY140',
+    r4400: 'RECARO 4400', bl3510: 'RECARO BL3510', bl3530: 'RECARO BL3530',
+    millennium: 'Collins Millennium', spectrum: 'Collins Spectrum',
+    s6810: 'Safran 6810', s6810light: 'Safran 6810', s7070: 'Safran 7070', s5751: 'Safran 5751',
+    gray: '布局示意', graybiz: '布局示意', recline: '可后仰座椅'
+  }
+  function pair(b, c, e, y, bFeature = '', eFeature = '', eName = names[e]) {
+    return [business(b, names[b], c, '2-2', bFeature), economy(e, eName, y, '3-3', eFeature)]
+  }
+  const recaro = (y, e='bl3530', c=8) => pair('r4400', c, e, y)
+  const jiatai = (y, c=8) => pair('jt220b', c, 'jt220e', y)
+  const collins = (c, y) => pair('millennium', c, 'spectrum', y)
+  const safran = (c, y) => pair('s6810', c, 's5751', y)
+  const fm738 = (c, y, e) => pair('recline', c, e, y, '个人触摸屏', '', e === 'c100' ? 'Weber C100' : names[e])
+  const fmNote = '公务舱为可后仰座椅，具体产品型号未标明。'
+  const maxNote = '此处以东航座椅示意，具体型号以实际安装为准。'
+  const narrow = [
+    model('c909', 'C909', [
+      variant(MU, 1, 90, [economy('kky421', '航宇嘉泰 KKY421-11 系列', 90, '2-3', '全经济舱')])
+    ]),
+    model('c919', 'C919', [
+      variant(MU, 1, 164, jiatai(156).map(c=>({...c,asset:c.key==='business'?'comacb':'comace'})))
+    ]),
+    model('a319', 'A319-100', [
+      variant(MU, 1, 122, recaro(114, 'bl3510')),
+      variant(MU, 2, 128, pair('graybiz', 8, 'gray', 120, '2 排', '20 排'), '', '灰色座椅仅示意布局，具体型号未标明。')
+    ]),
+    model('a320', 'A320-200', [
+      variant(MU, 1, 158, recaro(150, 'bl3510'), 'RECARO'),
+      variant(MU, 1, 158, collins(8, 150), 'Collins')
+    ]),
+    model('a20n', 'A320neo', [
+      variant(MU, 1, 158, recaro(150), 'RECARO'),
+      variant(MU, 1, 158, jiatai(150), '航宇嘉泰'),
+      variant(MU, 2, 164, jiatai(156), '航宇嘉泰')
+    ]),
+    model('a321', 'A321-200', [
+      variant(MU, 1, 175, collins(20, 155)),
+      variant(MU, 2, 178, collins(12, 166)),
+      variant(MU, 3, 182, recaro(170, 'bl3510', 12)),
+      variant(FM, 3, 182, recaro(170, 'bl3510', 12), '', '上航湿租的 B-8976 采用天合联盟涂装，机身保留东航标识。')
+    ]),
+    model('a21n', 'A321neo', [
+      variant(MU, 1, 198, jiatai(186, 12))
+    ]),
+    model('b737', 'B737-700', [
+      variant(MU, 1, 134, safran(8, 126)),
+      variant(FM, 2, 128, pair('s7070', 8, 'c100', 120, '', '', 'Safran C100')),
+      variant(YN, 1, 134, safran(8, 126))
+    ]),
+    model('b738', 'B737-800', [
+      variant(MU, 1, 158, pair('s6810light', 20, 's5751', 138)),
+      variant(MU, 2, 170, pair('s6810light', 8, 's5751', 162), 'Safran'),
+      variant(MU, 2, 170, collins(8, 162), 'Collins'),
+      variant(MU, 3, 176, recaro(168)),
+      variant(FM, 1, 162, fm738(12, 150, 'gray'), '', '仅示意两舱布局，具体产品型号未标明。'),
+      variant(FM, 2, 164, fm738(8, 156, 'c100'), 'Weber', fmNote),
+      variant(FM, 2, 164, fm738(8, 156, 'bl3530'), 'RECARO', fmNote),
+      variant(FM, 3, 170, fm738(8, 162, 'gray'), '', '仅示意两舱布局，具体产品型号未标明。'),
+      variant(FM, 4, 176, fm738(8, 168, 'bl3530'), '', fmNote),
+      variant(YN, 1, 158, pair('kky140', 8, 's5751', 150, '电动斜躺 165°'), '', '公务舱采用半包厢座椅。'),
+      variant(YN, 2, 170, safran(8, 162), '', '此处以东航同构型的 Safran 座椅示意，具体型号以实际安装为准。'),
+      variant(YN, 3, 176, recaro(168))
+    ]),
+    model('b38m', 'B737 MAX 8', [
+      variant(MU, 1, 176, recaro(168)),
+      variant(FM, 1, 176, recaro(168), '', maxNote),
+      variant(YN, 1, 176, recaro(168), '', maxNote)
+    ])
+  ]
+  return [...wide,...narrow].map((item, id) => ({...item, id, group: id < wide.length ? 'wide' : 'narrow'}))
+})();
+
+const $=s=>document.querySelector(s),app=$('#app'),popup=$('#popup')
+const glyph={
+ arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',next:'m9 5 7 7-7 7',
+ search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM16 16l5 5',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.6 2.5Q12 12.4 12 14m0 3h.01',
+ screen:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5',
+ shrink:'M3 9h5V4m8 0v5h5m0 6h-5v5m-8 0v-5H3',
+ expand:'M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6',close:'M5 5l14 14m0-14L5 19',
+ play:'M7 4v16l13-8z',pause:'M7 5v14m10-14v14',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+ turn:'M7 9C-2 11-1 17 12 17c13 0 14-6 5-8M9 14l3 3-3 3M12 4v6m-3-3h6',
+ orbit:'M7 8C3 9 1 10 1 12c0 3 5 5 11 5s11-2 11-5c0-2-2-3-6-4M9 14l3 3-3 3M8 8h8',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',plane:'M2 13 10 9V4a2 2 0 1 1 4 0v5l8 4v2l-8-2v5l3 2v1l-5-1-5 1v-1l3-2v-5l-8 2z'
+}
+function icon(name,w=20){return `<svg aria-hidden="true" viewBox="0 0 24 24" width="${w}" height="${w}" fill="${name==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${name==='pause'?3:1.75}" stroke-linejoin="round" stroke-linecap="round"><path d="${glyph[name]}"/></svg>`}
+function btn(id,label,symbol){return `<button data-do="${id}" title="${label}" aria-label="${label}">${icon(symbol||id,18)}</button>`}
+const cats={wide:['宽体客机','WIDE-BODY'],narrow:['窄体客机','NARROW-BODY']}
+for(const [key,info] of Object.entries(cats))info.push(fleet.filter(m=>m.group===key).length)
+const detailUrl=(m,i=0)=>'#'+m.slug+(i?'/'+i:'')
+const shortAirline={'中国东方航空':'东航','上海航空':'上航','东航云南':'东航云南'}
+const makerNames={A:'Airbus',B:'Boeing',C:'COMAC'}
+function searchBox(){return `<div class="search">${icon('search',20)}<input id="query" type="search" aria-label="搜索机型" placeholder="搜索机型" autocomplete="off"><div id="matches" hidden></div></div>`}
+function home(){
+ return `<div class="headline"><h1>机型与座椅</h1>${searchBox()}</div>
+ <div class="categories">${Object.entries(cats).map(([key,[name,en,total]])=>`<a class="category ${key}" href="#${key}">
+ <img alt="" src="${media[key]}" draggable="false">
+ <span class="count">${icon('plane',16)} ${total} 款机型</span>
+ <div class="coverLabel"><div><small>${en}</small><h2>${name}</h2></div><span class="go">${icon('arrow',26)}</span></div>
+ </a>`).join('')}</div>
+ <a class="feature" href="#a330" aria-label="进入 A330-200 360° 互动展示">
+ <div class="preview"><img src="${posters.business}" alt=""><img src="${posters.economy}" alt=""></div>
+ <div><div class="featuredTitle"><b>A330-200</b><span class="badge">360° 互动</span></div><p>266 座构型 · 公务舱与经济舱</p></div>
+ <span class="view"><span>进入体验</span>${icon('arrow',18)}</span></a>`
+}
+function list(key,focus){
+ const [title,en,total]=cats[key]
+ return `<div class="headline"><div class="backTitle"><a class="back" href="#home" aria-label="返回首页">${icon('back')}</a><h1>${title}</h1><em>${total} 款机型</em></div>${searchBox()}</div>
+ <div class="catalog">${fleet.filter(m=>m.group===key).map(m=>`<a id="m${m.id}" class="tile ready ${m.id===focus?'found':''}" href="${detailUrl(m)}">
+ <div class="tileHead"><span>${m.maker}</span><span class="badge">360° 互动</span></div>
+ <img class="profile" src="${posters[m.variants[0].plane]}" alt="" draggable="false">
+ <div class="tileFoot"><div><h2>${m.name}</h2><p>${m.seats} 座</p></div><span class="go">${icon('arrow')}</span></div></a>`).join('')}</div>
+ <p class="footnote">座位数按客舱构型列出，点击机型可查看座椅和布局。</p>`
+}
+function bindSearch(){
+ const input=$('#query'),box=$('#matches')
+ if(!input)return
+ const norm=v=>v.toLowerCase().replace(/[-\s·]/g,'')
+ function update(){
+ const q=norm(input.value)
+ box.hidden=!q
+ if(!q)return
+ const result=[]
+ for(const m of fleet){
+ const code=m.name.replace(/^B/,'')
+ const terms=[m.name,m.slug,m.maker+code,m.maker+m.name,makerNames[m.name[0]]+code,cats[m.group][0]]
+ const direct=terms.some(term=>norm(term).includes(q))
+ const i=direct?0:m.variants.findIndex(v=>[v.airline,shortAirline[v.airline],v.total+'座',...v.cabins.map(c=>c.type)].some(term=>term&&norm(term).includes(q)))
+ if(i<0)continue
+ const v=m.variants[i]
+ const info=direct?cats[m.group][0]:`${shortAirline[v.airline]||v.airline} · ${v.total} 座`
+ result.push(`<a href="${detailUrl(m,i)}"><strong>${m.name}</strong><span>${info} ${icon('next',14)}</span></a>`)
+ }
+ box.innerHTML=result.join('')||'<p>未找到匹配的机型</p>'
+ }
+ input.oninput=input.onfocus=update
+ input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape'){box.hidden=true;input.blur()}if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();const first=box.querySelector('a');if(first&&!box.hidden)e.key==='Enter'?first.click():first.focus()}}
+ box.onkeydown=e=>{
+ if(e.key==='Escape'){input.focus();box.hidden=true}
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+ e.preventDefault()
+ const move=e.key==='ArrowUp'?e.target.previousElementSibling||input:e.target.nextElementSibling
+ move?.focus()
+ }}
+ input.parentNode.onfocusout=e=>{if(!input.parentNode.contains(e.relatedTarget))box.hidden=true}
+ box.onclick=e=>{let a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route()}}
+}
+function stage(item,large=false){
+ const {key:k,name,type,count,layout,feature,asset}=item
+ const plane=k==='plane'
+ return `<section class="stage ${k} ${large?'large':''}" data-key="${k}" data-asset="${asset}">
+ <div class="stageInfo"><h2>${name}</h2><p>${type}</p>
+ <div class="spec"><b>${count} 座</b><span>${layout}</span>${feature?`<span>${feature}</span>`:''}</div></div>
+ <div class="spin" tabindex="0" role="slider" aria-label="${name}，左右拖动旋转" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img src="${posters[asset]}" alt="${name}旋转模型" draggable="false"></div>
+ <div class="corner">${large?btn('close','退出放大'):btn('expand','放大查看'+name)}</div>
+ <div class="tools">${btn('play','自动旋转')}${btn('reset','复位')}${large?btn('minus','缩小')+btn('plus','放大'):''}</div>
+ ${plane||large?`<div class="hint">${icon('orbit',22)} 左右拖动旋转</div>`:''}</section>`
+}
+function choices(m,v){
+ const airlines=[...new Set(m.variants.map(x=>x.airline))]
+ const options=m.variants.map((x,i)=>({...x,i})).filter(x=>x.airline===v.airline)
+ if(airlines.length===1&&options.length===1)return ''
+ const chooser=(id,label,html)=>`<label class="chooser"><select id="${id}" aria-label="${label}">${html}</select>${icon('next',14)}</label>`
+ const carrier=airlines.length<2?'':chooser('airline','选择航空公司',airlines.map(a=>`<option value="${a}"${a===v.airline?' selected':''}>${shortAirline[a]||a}</option>`).join(''))
+ const cabin=options.length<2?'':chooser('variant','选择构型与座椅版本',options.map(x=>`<option value="${x.i}"${m.variants[x.i]===v?' selected':''}>构型 ${x.number} · ${x.total} 座${x.version?' · '+x.version:''}</option>`).join(''))
+ return `<div class="choices">${carrier}${cabin}</div>`
+}
+function detail(m,v,items){return `<div class="detailHead"><a class="backText" href="#${m.group}">${icon('back',18)} ${cats[m.group][0]}</a>
+ ${choices(m,v)}
+ <div class="all"><button id="playAll">${icon('play',16)} 全部播放</button><button id="resetAll">${icon('reset',16)} 全部复位</button></div></div>
+ <div class="exhibit seats-${v.cabins.length}">${items.map(item=>stage(item)).join('')}</div>
+ <p class="footnote">${v.note||''}座椅与涂装按参考画面近似还原，实际配置以航司为准。</p>`}
+
+let models=[],active=null,raf=0,last=0
+const count=576, revolution=9600
+const wrapFrame=x=>((Math.round(x)%count)+count)%count
+// Tracks store premultiplied color above a grayscale matte. Share one GPU
+// compositor across the five viewers and retain the full resolution poster.
+function compositor(){
+ const surface=document.createElement('canvas')
+ surface.width=1024;surface.height=512
+ const g=surface.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true,depth:false})
+ if(!g)return null
+ const program=g.createProgram()
+ for(const [type,source] of [[g.VERTEX_SHADER,'attribute vec2 point; varying vec2 uv;void main(){gl_Position=vec4(point,0.,1.);uv=vec2(.5+point.x*.5,.25-point.y*.25);}'],[g.FRAGMENT_SHADER,'precision highp float;varying vec2 uv;uniform sampler2D frames;void main(){vec3 rgb=texture2D(frames,uv).rgb;float a=texture2D(frames,uv+vec2(0.,.5)).r;gl_FragColor=vec4(min(rgb,vec3(a)),a);}']]){
+   const sh=g.createShader(type);g.shaderSource(sh,source);g.compileShader(sh);g.attachShader(program,sh)
+ }
+ g.linkProgram(program)
+ if(!g.getProgramParameter(program,g.LINK_STATUS))return null
+ g.useProgram(program)
+ const buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf)
+ g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW)
+ const a=g.getAttribLocation(program,'point')
+ g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0)
+ g.bindTexture(g.TEXTURE_2D,g.createTexture())
+ for(const p of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,p,g.LINEAR)
+ for(const p of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,p,g.CLAMP_TO_EDGE)
+ return (ctx,v,w,h)=>{
+   if(g.isContextLost())return false
+   g.viewport(0,512-h,w,h)
+   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,v)
+   g.drawArrays(g.TRIANGLES,0,3)
+   ctx.drawImage(surface,0,0,w,h,0,0,w,h)
+   return true
+ }
+}
+let composite=compositor(),cpu
+function videoImage(ctx,v){
+ const w=v.videoWidth,h=v.videoHeight/2
+ if(!w||!h||v.readyState<2)return false
+ ctx.globalCompositeOperation='copy'
+ if(composite){
+   try{if(composite(ctx,v,w,h))return true}catch{}
+   composite=null
+ }
+ if(!cpu)cpu=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+ if(cpu.canvas.width!==w||cpu.canvas.height!==2*h){cpu.canvas.width=w;cpu.canvas.height=2*h}
+ cpu.drawImage(v,0,0)
+ const frame=cpu.getImageData(0,0,w,h),d=frame.data,mask=cpu.getImageData(0,h,w,h).data
+ for(let n=0;n<d.length;n+=4){
+    const alpha=mask[n];d[n+3]=alpha
+    if(alpha&&alpha<255){const f=255/alpha;d[n]*=f;d[n+1]*=f;d[n+2]*=f}
+ }
+ ctx.putImageData(frame,0,0)
+ return true
+}
+function showFrame(m,i){
+ if(m.closed||!m.ctx.canvas.isConnected)return
+ const canvas=m.ctx.canvas
+ if(i===0){
+   if(!m.poster.naturalWidth)return
+   m.ctx.globalCompositeOperation='copy'
+   m.ctx.drawImage(m.poster,0,0,canvas.width,canvas.height)
+ }else if(!videoImage(m.ctx,m.video))return
+ canvas.dataset.frame=i;canvas.hidden=false;m.poster.hidden=true
+ m.spin.setAttribute('aria-valuenow',Math.round(i*360/count))
+ // The poster can finish loading after a failed MP4 request. It only proves
+ // that the still image works; keep the retry control for the turntable.
+ if(i!==0)m.root.querySelector('.retry')?.remove()
+}
+function loadTurn(m){
+ const v=m.video=document.createElement('video')
+ v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto'
+ const failure=()=>{
+  if(m.closed||m.video!==v)return
+  m.v=0;m.play=false
+  if(!m.root.querySelector('.retry'))m.root.insertAdjacentHTML('beforeend','<button class="retry" data-do="retry">加载失败，点此重试</button>')
+  refresh()
+ }
+ v.onerror=failure
+ v.onloadeddata=()=>{if(!m.closed&&m.video===v){m.frame=-1;draw(m);refresh()}}
+ v.onseeked=()=>{
+   if(m.closed||m.video!==v||v.seeking)return
+   // A play request can arrive while seeking has lowered readyState to 1.
+   if(m.play){if(v.paused)refresh();return}
+   const i=wrapFrame(Math.floor(v.currentTime*60+.001))
+   if(m.frame!==0)showFrame(m,i)
+   if(i!==m.frame)seek(m)
+ }
+ m.abort=new AbortController()
+ fetch('turn/'+m.item.asset+'.mp4',{signal:m.abort.signal}).then(r=>{
+   if(!r.ok)throw Error('media')
+   return r.blob()
+ }).then(blob=>{
+    if(!m.closed&&m.video===v)v.src=m.url=URL.createObjectURL(blob)
+ }).catch(failure)
+}
+function dispose(m){
+ m.closed=true;m.abort?.abort()
+ const v=m.video
+ if(v){v.onerror=v.onseeked=v.onloadeddata=null;v.pause();v.removeAttribute('src');v.load()}
+ if(m.url)URL.revokeObjectURL(m.url)
+}
+function seek(m){
+ const v=m.video
+ if(v.readyState<1||v.seeking)return
+ const time=(m.frame+.2)/60
+ if(Math.abs(v.currentTime-time)>.0001)v.currentTime=time
+ else showFrame(m,m.frame)
+}
+function draw(m){
+ const i=wrapFrame(m.pos)
+ if(i===m.frame)return
+ m.frame=i
+ if(!i)showFrame(m,0)
+ if(!m.play){m.video.pause();seek(m)}
+}
+function attachSurface(m){
+ m.spin=m.root.querySelector('.spin')
+ const poster=m.poster=m.spin.querySelector('img')
+ let canvas=m.spin.querySelector('canvas')
+ if(!canvas){
+   canvas=document.createElement('canvas');canvas.hidden=true
+   canvas.width=m.k==='plane'?1024:512;canvas.height=m.k==='plane'?422:512
+   m.spin.append(canvas)
+ }
+ m.ctx=canvas.getContext('2d')
+ if(!m.video)loadTurn(m)
+ poster.onload=()=>{if(poster===m.poster&&m.frame===0)showFrame(m,0)}
+ m.frame=wrapFrame(m.pos)
+ showFrame(m,m.frame)
+}
+function refresh(){
+ for(const m of models){
+   const v=m.video
+   if(m.play&&!document.hidden&&(!active||active===m)){
+     if(v.readyState>=2&&v.paused)v.play().catch(e=>{if(!m.closed&&e.name!=='AbortError'){m.play=false;refresh()}})
+   }else v.pause()
+   const b=m.root.querySelector('[data-do=play]')
+   b.innerHTML=icon(m.play?'pause':'play',17)
+   b.setAttribute('aria-label',b.title=m.play?'暂停':'自动旋转')
+ }
+ const all=models.every(m=>m.play)
+ if($('#playAll'))$('#playAll').innerHTML=icon(all?'pause':'play',16)+(all?' 全部暂停':' 全部播放')
+ if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+}
+function tick(now){
+ raf=0
+ const dt=Math.max(0,Math.min(42,now-last));last=now
+ if(document.hidden)return
+ let on=false
+ for(const m of models){
+   if(active&&active!==m)continue
+   if(m.dirty){m.dirty=false;draw(m);on=true}
+   else if(m.play){
+     if(!m.video.paused&&m.video.readyState>=2){
+       m.pos=wrapFrame(Math.floor(m.video.currentTime*60))
+       if(m.pos!==m.frame){m.frame=m.pos;showFrame(m,m.frame)}
+     }
+     on=true
+   }else if(!m.drag&&Math.abs(m.v)>.01){
+     m.pos+=dt*m.v;m.v*=Math.exp(-dt/160);draw(m);on=true
+   }
+ }
+ if(on)raf=requestAnimationFrame(tick)
+}
+
+function reset(m){m.pos=m.v=0;m.play=false;m.zoom=1;m.root.style.setProperty('--zoom',1);draw(m)}
+function showBig(m){
+ active=m
+ popup.className='viewer';popup.innerHTML=stage(m.item,true)
+ m.root=popup.firstElementChild;connect(m);refresh()
+ popup.showModal()
+}
+popup.onclose=()=>{
+ if(popup.open)return
+ if(active){
+ const m=active;active=null;m.root=m.original;m.zoom=1;m.frame=-1;m.drag=false
+ attachSurface(m);refresh()
+ }
+ popup.innerHTML=''
+}
+popup.onclick=e=>{if(e.target===popup)popup.close()}
+function connect(m){
+ attachSurface(m)
+ const el=m.spin
+ let x=0,t=0,travel=0,scale=1
+ el.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ scale=count/Math.max(305,el.clientWidth*.83)
+ m.drag=true;m.play=false;m.v=0;x=e.clientX;travel=0;t=e.timeStamp
+ el.setPointerCapture(e.pointerId);refresh()
+ }
+ el.onpointermove=e=>{
+ if(!m.drag||!e.isPrimary)return
+ const dx=e.clientX-x
+ const d=dx*scale
+ m.pos+=d;travel+=Math.abs(dx)
+ m.v=Math.max(-.4,Math.min(.4,.6*m.v+.4*d/Math.max(4,e.timeStamp-t)))
+ t=e.timeStamp;x=e.clientX;m.dirty=true
+ if(!raf)raf=requestAnimationFrame(tick)
+ }
+ el.onlostpointercapture=e=>{
+ m.drag=false
+ if(e.timeStamp-t>90||travel<8||matchMedia('(prefers-reduced-motion: reduce)').matches)m.v=0
+ refresh()
+ }
+ el.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight',' ','Home'].includes(e.key)){
+ e.preventDefault();m.v=0
+ if(e.key===' ')m.play=!m.play
+ else if(e.key==='Home')reset(m)
+ else{m.play=false;m.pos+=e.key==='ArrowLeft'?-1:1;draw(m)}
+ refresh()
+ }}
+ function zoom(v){m.zoom=Math.min(2.2,Math.max(.75,v));m.root.style.setProperty('--zoom',m.zoom)}
+ if(m.root.classList.contains('large'))el.onwheel=e=>{e.preventDefault();zoom(m.zoom+(e.deltaY<0?.12:-.12))}
+ m.root.onclick=e=>{
+ const a=e.target.closest('button')?.dataset.do
+ if(!a)return
+ if(a==='play'){m.v=0;m.play=!m.play}
+ if(a==='reset')reset(m)
+ if(a==='expand')showBig(m)
+ if(a==='close')popup.close()
+ if(a==='retry'){dispose(m);m.closed=false;m.root.querySelector('.retry')?.remove();loadTurn(m);m.frame=-1;draw(m)}
+ if(a==='plus'||a==='minus')zoom(m.zoom+(a==='plus'?.2:-.2))
+ refresh()
+ }
+}
+function bindViewer(m,items){
+ models=[...app.querySelectorAll('.stage')].map((root,i)=>({original:root,root,k:root.dataset.key,item:items[i],pos:0,frame:0,v:0,play:false,zoom:1,cache:new Map(),seq:0}))
+ models.forEach(connect)
+ $('#playAll').onclick=()=>{const go=!models.every(m=>m.play);models.forEach(m=>{m.v=0;m.play=go});refresh()}
+ $('#resetAll').onclick=()=>{models.forEach(reset);refresh()}
+ const airline=$('#airline'),variant=$('#variant')
+ if(airline)airline.onchange=()=>{location.hash=detailUrl(m,m.variants.findIndex(x=>x.airline===airline.value))}
+ if(variant)variant.onchange=()=>{location.hash=detailUrl(m,Number(variant.value))}
+}
+function route(){
+ if(popup.open)popup.close()
+ for(const m of models)dispose(m)
+ active=null;models=[]
+ const [page,id,seat]=location.hash.slice(1).split('/')
+ const m=fleet.find(x=>x.slug===page)
+ const group=m?.group||(Object.hasOwn(cats,page)?page:'home')
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+group))
+ app.className='wrap '+(m?'detail':group==='home'?'home':'list')
+ document.title=(m?.name||cats[group]?.[0]||'机型与座椅')+' · 翼览'
+ if(m){
+ const v=m.variants[Number(id)]||m.variants[0]
+ const items=[{key:'plane',asset:v.plane,name:m.maker+' '+m.name,type:v.airline,count:v.total,layout:'构型 '+v.number},...v.cabins]
+ const focus=document.activeElement?.id
+ app.innerHTML=detail(m,v,items)
+ bindViewer(m,items)
+ const requested=models.find(model=>model.item.asset===seat)
+ if(requested)showBig(requested)
+ if(focus==='airline'||focus==='variant')document.getElementById(focus)?.focus({preventScroll:true})
+ }else app.innerHTML=group==='home'?home():list(group,Number(id))
+ bindSearch()
+ scrollTo(0,0)
+ if($('.found'))$('.found').scrollIntoView({block:'center'})
+}
+$('#help').innerHTML=icon('help',21)
+$('#help').onclick=()=>{
+ popup.className='guide'
+ popup.innerHTML=`<div class="corner">${btn('close','关闭')}</div><h2>使用说明</h2>
+ <h3>查看机型</h3><p>按宽体或窄体浏览，也可以搜索机型、航空公司或座椅型号。若机型有多个版本，可在详情页上方切换航司和构型。相同座位数也可能搭配不同座椅。</p>
+ <h3>旋转与放大</h3><p>在飞机或座椅上左右拖动，或用键盘方向键逐帧查看。点播放自动旋转，点复位回到初始角度。右上角的放大按钮可进入单独展示。</p>
+ <h3>图鉴说明</h3><p>本图鉴为非官方展示。机型和座椅参考小红书作者「修正海压1007」的东上航机队系列，资料截至 2026 年 12 月 21 日。模型为近似还原，实际配置以航司为准。</p>`
+ popup.querySelector('button').onclick=()=>popup.close();popup.showModal()
+}
+const full=$('#screen')
+function updateFull(){
+ const f=!!document.fullscreenElement||document.body.classList.contains('focusMode')
+ full.innerHTML=icon(f?'shrink':'screen',21)
+ full.setAttribute('aria-label',full.title=f?'退出全屏':'全屏')
+}
+full.onclick=async()=>{
+ try{
+ if(document.fullscreenElement)await document.exitFullscreen()
+ else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen()
+ else document.body.classList.toggle('focusMode')
+ }catch{document.body.classList.toggle('focusMode')}
+ updateFull()
+}
+document.addEventListener('fullscreenchange',updateFull)
+document.addEventListener('visibilitychange',()=>{if(models.length)refresh()})
+
+window.onhashchange=route
+updateFull();route()
+</script>
+</body></html>
