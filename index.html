@@ -316,7 +316,7 @@ body:has(dialog[open]){overflow:hidden}
 <main id="app" class="wrap"></main>
 <dialog id="popup"></dialog>
 <script>const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};</script>
-<script>const posters={"plane":"covers/plane.webp","business":"covers/business.webp","economy":"covers/economy.webp","aura":"covers/aura.webp","weber":"covers/weber.webp","cirrus":"covers/cirrus.webp","z300":"covers/z300.webp","a333":"covers/a333.webp","evolys":"covers/evolys.webp","xlopen":"covers/xlopen.webp","zbrown":"covers/zbrown.webp","a359":"covers/a359.webp","mu350first":"covers/mu350first.webp","xl":"covers/xl.webp","miq":"covers/miq.webp","pinnacle":"covers/pinnacle.webp","b77w":"covers/b77w.webp","venus":"covers/venus.webp","cirrus2":"covers/cirrus2.webp","b789":"covers/b789.webp","first":"covers/first.webp","b789fm":"covers/b789fm.webp","b789yn":"covers/b789yn.webp","c909":"covers/c909.webp","kky421":"covers/kky421.webp","c919":"covers/c919.webp","comacb":"covers/comacb.webp","comace":"covers/comace.webp","a319":"covers/a319.webp","r4400":"covers/r4400.webp","bl3510":"covers/bl3510.webp","graybiz":"covers/graybiz.webp","gray":"covers/gray.webp","a320":"covers/a320.webp","millennium":"covers/millennium.webp","spectrum":"covers/spectrum.webp","a20n":"covers/a20n.webp","bl3530":"covers/bl3530.webp","jt220b":"covers/jt220b.webp","jt220e":"covers/jt220e.webp","a321":"covers/a321.webp","a321fm":"covers/a321fm.webp","a21n":"covers/a21n.webp","b737":"covers/b737.webp","s6810":"covers/s6810.webp","s5751":"covers/s5751.webp","b737fm":"covers/b737fm.webp","s7070":"covers/s7070.webp","c100":"covers/c100.webp","b737yn":"covers/b737yn.webp","b738":"covers/b738.webp","s6810light":"covers/s6810light.webp","b738fm":"covers/b738fm.webp","recline":"covers/recline.webp","b738yn":"covers/b738yn.webp","kky140":"covers/kky140.webp","b38m":"covers/b38m.webp","b38mfm":"covers/b38mfm.webp","b38myn":"covers/b38myn.webp"};
+<script>const posters={"plane":"covers/plane.webp","business":"covers/business.webp","economy":"covers/economy.webp","aura":"covers/aura.webp","weber":"covers/weber.webp","cirrus":"covers/cirrus.webp","z300":"covers/z300.webp","a333":"covers/a333.webp","evolys":"covers/evolys.webp","xlopen":"covers/xlopen.webp","zbrown":"covers/zbrown.webp","a359":"covers/a359.webp","mu350first":"covers/mu350first.webp?v=2","xl":"covers/xl.webp","miq":"covers/miq.webp","pinnacle":"covers/pinnacle.webp","b77w":"covers/b77w.webp","venus":"covers/venus.webp","cirrus2":"covers/cirrus2.webp","b789":"covers/b789.webp","first":"covers/first.webp?v=2","b789fm":"covers/b789fm.webp","b789yn":"covers/b789yn.webp","c909":"covers/c909.webp","kky421":"covers/kky421.webp","c919":"covers/c919.webp?v=2","comacb":"covers/comacb.webp","comace":"covers/comace.webp","a319":"covers/a319.webp?v=2","r4400":"covers/r4400.webp","bl3510":"covers/bl3510.webp","graybiz":"covers/graybiz.webp","gray":"covers/gray.webp","a320":"covers/a320.webp","millennium":"covers/millennium.webp","spectrum":"covers/spectrum.webp","a20n":"covers/a20n.webp","bl3530":"covers/bl3530.webp","jt220b":"covers/jt220b.webp","jt220e":"covers/jt220e.webp","a321":"covers/a321.webp","a321fm":"covers/a321fm.webp","a21n":"covers/a21n.webp","b737":"covers/b737.webp","s6810":"covers/s6810.webp","s5751":"covers/s5751.webp","b737fm":"covers/b737fm.webp","s7070":"covers/s7070.webp","c100":"covers/c100.webp","b737yn":"covers/b737yn.webp","b738":"covers/b738.webp","s6810light":"covers/s6810light.webp","b738fm":"covers/b738fm.webp","recline":"covers/recline.webp","b738yn":"covers/b738yn.webp","kky140":"covers/kky140.webp","b38m":"covers/b38m.webp","b38mfm":"covers/b38mfm.webp","b38myn":"covers/b38myn.webp"};
 // 依据「修正海压1007」的东上航机队图鉴，机队数据截至 2026 年 12 月 21 日。
 // 宽体篇第 2–8 图，窄体篇第 3–14 图。构型编号沿用各图的编号。
 // 同一航司的同一构型可能有多种座椅产品，用航司、构型编号与座椅版本共同区分。
@@ -579,6 +579,7 @@ function detail(m,v,items){return `<div class="detailHead"><a class="backText" h
 let models=[],active=null,raf=0,last=0
 const count=576, revolution=9600
 const wrapFrame=x=>((Math.round(x)%count)+count)%count
+const revision=key=>['a319','c919','mu350first','first'].includes(key)?'?v=2':'';
 // Tracks store premultiplied color above a grayscale matte. Share one GPU
 // compositor across the five viewers and retain the full resolution poster.
 function compositor(){
@@ -645,36 +646,69 @@ function showFrame(m,i){
 }
 function loadTurn(m){
  const v=m.video=document.createElement('video')
+ const src='turn/'+m.item.asset+'.mp4'+revision(m.item.asset)
  v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto'
+ const valid=()=>!m.closed&&m.video===v
+ const cancel=()=>{clearTimeout(m.loadTimer);m.loadTimer=null}
  const failure=()=>{
-  if(m.closed||m.video!==v)return
+  if(!valid())return
+  cancel()
+  m.abort?.abort()
   m.v=0;m.play=false
   if(!m.root.querySelector('.retry'))m.root.insertAdjacentHTML('beforeend','<button class="retry" data-do="retry">加载失败，点此重试</button>')
   refresh()
  }
+ // Complete local blobs allow arbitrary-angle seeking even when the server
+ // does not support Range. Retry a stalled response once, bypassing its cache.
+ const download=async(retry=false)=>{
+  if(!valid())return
+  const controller=m.abort=new AbortController()
+  m.loadTimer=setTimeout(()=>{
+   if(!valid()||controller!==m.abort)return
+   controller.abort()
+   if(retry)failure()
+   else download(true)
+  },retry?24000:10000)
+  try{
+   const r=await fetch(src,{signal:controller.signal,cache:retry?'reload':'default',priority:active===m?'high':'auto'})
+   if(!r.ok)throw Error('media')
+   const blob=await r.blob()
+   if(!valid()||controller.signal.aborted)return
+   cancel()
+   v.src=m.url=URL.createObjectURL(blob)
+   m.loadTimer=setTimeout(failure,9000)
+  }catch{if(!controller.signal.aborted)failure()}
+ }
  v.onerror=failure
- v.onloadeddata=()=>{if(!m.closed&&m.video===v){m.frame=-1;draw(m);refresh()}}
+ v.onloadedmetadata=()=>{if(valid()&&m.frame>0)seek(m)}
+ v.onloadeddata=()=>{if(valid()){cancel();m.frame=-1;draw(m);refresh()}}
+ v.oncanplay=()=>{if(valid()&&m.play&&v.paused)refresh()}
  v.onseeked=()=>{
-   if(m.closed||m.video!==v||v.seeking)return
+   if(!valid()||v.seeking)return
+   cancel()
    // A play request can arrive while seeking has lowered readyState to 1.
    if(m.play){if(v.paused)refresh();return}
    const i=wrapFrame(Math.floor(v.currentTime*60+.001))
    if(m.frame!==0)showFrame(m,i)
    if(i!==m.frame)seek(m)
  }
- m.abort=new AbortController()
- fetch('turn/'+m.item.asset+'.mp4',{signal:m.abort.signal}).then(r=>{
-   if(!r.ok)throw Error('media')
-   return r.blob()
- }).then(blob=>{
-    if(!m.closed&&m.video===v)v.src=m.url=URL.createObjectURL(blob)
- }).catch(failure)
+ // A diagram link opens one enlarged seat during route setup. Fetch that
+ // seat now and defer its hidden siblings until the viewer is closed.
+ m.startDownload=()=>{
+  if(!valid()||m.abort||(active&&active!==m))return
+  m.startDownload=null
+  download()
+ }
+ queueMicrotask(m.startDownload)
 }
 function dispose(m){
- m.closed=true;m.abort?.abort()
+ m.closed=true;m.startDownload=null;clearTimeout(m.loadTimer);m.loadTimer=null;m.abort?.abort();m.abort=null
  const v=m.video
- if(v){v.onerror=v.onseeked=v.onloadeddata=null;v.pause();v.removeAttribute('src');v.load()}
- if(m.url)URL.revokeObjectURL(m.url)
+ if(v){
+   v.onloadedmetadata=v.oncanplay=null
+   v.onerror=v.onseeked=v.onloadeddata=null;v.pause();v.removeAttribute('src');v.load()
+ }
+ if(m.url){URL.revokeObjectURL(m.url);m.url=null}
 }
 function seek(m){
  const v=m.video
@@ -708,6 +742,7 @@ function attachSurface(m){
 function refresh(){
  for(const m of models){
    const v=m.video
+   m.startDownload?.()
    if(m.play&&!document.hidden&&(!active||active===m)){
      if(v.readyState>=2&&v.paused)v.play().catch(e=>{if(!m.closed&&e.name!=='AbortError'){m.play=false;refresh()}})
    }else v.pause()
