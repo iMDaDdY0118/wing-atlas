@@ -339,75 +339,80 @@ body:has(dialog[open]){overflow:hidden}
  .rowNav [role=status]{font-size:14px}
 }
 
-/* Keep the livery choices in the aircraft view, including the enlarged view. */
+/* Aircraft families share a single, scrollable paint picker. */
 .plane:not(.large){height:clamp(340px,45vh,528px)}
-.plane:not(.large) .spin{bottom:44px}
-.plane.large .spin{bottom:78px}
-.plane .tools{bottom:23px}
-.plane .hint{bottom:31px}
-.paintMenu{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.paintMenu strong{font-size:13px;letter-spacing:1px;color:#3b5273;margin-right:4px}
-.paintMenu button{position:relative;display:flex;gap:7px;height:54px;min-width:148px;padding:5px 13px 5px 8px;background:#ffffffb8;border:1px solid #aec4df;border-radius:13px;color:#2d415c}
-.paintMenu img{width:75px;height:36px;object-fit:contain;pointer-events:none}
-.paintMenu span{font-size:13px;font-weight:600;text-align:left;line-height:18px}
-.paintMenu small{display:block;color:#536987;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:15px}
-.paintMenu button[aria-pressed=true]{background:#fff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue),0 3px 10px #265eb314;color:var(--blue)}
-.paintMenu [aria-pressed=true] small{color:#275aa8}
-.paintMenu [aria-pressed=true]:after{content:'';position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
-.paintCaption{pointer-events:auto;margin-top:11px;max-width:204px;font-size:13px;color:#1553aa;line-height:1.5}
-.paintCaption a{display:inline-flex;gap:4px;align-items:center}
+.plane:not(.large) .spin{bottom:36px}
+.plane.large .spin{bottom:75px}
+.paintCaption{color:#1653a2;line-height:1.45;margin-top:14px;font-size:14px;max-width:190px}
+.paintCaption span{display:block;font-size:12px;margin-top:3px;letter-spacing:.2px}
+.paintOpen{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);border:1px solid #acc3df;color:#144d98;background:#fffffff2;box-shadow:0 2px 6px #1837590a;min-height:43px;padding:0 14px 0 17px;white-space:nowrap;font-size:14px;font-weight:600}
+.paintOpen span{background:#e5efff;font:600 13px Arial;color:var(--blue);line-height:20px;min-width:20px;border-radius:6px}
+#paintDialog{width:min(820px,94vw);max-width:94vw;max-height:min(88dvh,900px);border-radius:22px;overflow:hidden;box-shadow:0 12px 50px #06182f26}
+#paintDialog[open]{display:flex;flex-direction:column}
+.paintHead{display:flex;justify-content:space-between;align-items:center;padding:23px 25px 18px}
+.paintHead h2{font-size:23px}
+.paintHead p{font-size:14px;color:var(--muted);margin-top:6px}
+.paintHead button{width:40px;height:40px;background:#f1f5fb}
+.paintGrid{overflow-x:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:12px;padding:5px 25px 25px;overflow-y:auto;overscroll-behavior:contain}
+.paintGrid button{overflow:hidden;display:flex;flex-direction:column;position:relative;align-items:stretch;justify-content:flex-start;gap:4px;min-width:0;border:1px solid #d9e2ef;background:linear-gradient(148deg,#f7faff,#e9f1fc);border-radius:15px;padding:12px 13px 15px;text-align:left}
+.paintGrid img{max-width:100%;width:100%;object-fit:contain;height:clamp(78px,12vh,112px);pointer-events:none}
+.paintGrid strong{font-size:15px;line-height:1.45}
+.paintGrid small{font-size:13px;color:#526c8c;line-height:1.4}
+.paintGrid small b{font-weight:600;letter-spacing:.4px}
+.paintGrid [aria-pressed=true]:focus-visible{outline-offset:0;outline-width:1px}
+.paintGrid [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue);background:#e5f0ff;color:#124baa}
+.paintGrid i{position:absolute;top:8px;right:9px;background:var(--blue);color:white;font:600 13px/20px Arial;width:20px;border-radius:50%;text-align:center}
 @media(hover:hover){
- .paintMenu button:hover{background:white;border-color:var(--blue)}
- .paintCaption a:hover{text-decoration:underline}
+ .paintGrid button:hover,.paintOpen:hover{border-color:var(--blue);background:#f0f7ff}
+ .paintHead button:hover{background:#e2eeff}
 }
 @media(max-width:1099px){
- .plane:not(.large){height:clamp(352px,47vw,480px)}
- .plane:not(.large) .spin{inset:70px 0 65px}
+ .plane:not(.large){height:clamp(330px,46vw,480px)}
+ .plane:not(.large) .spin{inset:62px 0 52px}
  .plane .hint{display:none}
- .paintMenu{left:auto;right:16px;transform:none;gap:6px}
- .paintMenu button{min-width:0;padding-right:12px}
- .paintMenu img{width:60px}
- .plane.large .tools{left:16px}
- .paintCaption{max-width:none;font-size:12px;margin-top:6px}
-}
-@media(min-width:681px) and (max-width:820px){
- .plane.large .paintMenu img{width:42px}
- .plane.large .paintMenu strong{display:none}
- .plane.large .tools{gap:5px}
- .plane.large .tools button{height:35px;width:35px}
+ .paintOpen{left:auto;right:16px;bottom:14px;transform:none}
+ .paintCaption{max-width:none;font-size:13px;margin-top:8px}
+ .paintCaption span{display:inline-block;margin:0 0 0 8px}
 }
 @media(max-width:680px){
- .plane:not(.large){height:calc(38vw + 212px)}
- .plane:not(.large) .spin{inset:90px 0 108px}
- .plane.large .spin{inset:65px 0 120px}
- .plane .tools{bottom:87px}
- .plane:not(.large) .hint{display:flex;bottom:94px}
- .paintMenu{left:12px;right:12px;bottom:11px;gap:6px}
- .paintMenu strong{font-size:12px;letter-spacing:0;margin-right:1px}
- .paintMenu button{height:66px;flex:1 1 0;flex-direction:column;gap:0;padding:2px 0 4px;border-radius:11px}
- .paintMenu img{width:100%;max-width:81px;height:28px}
- .paintMenu span{font-size:12px;line-height:16px;text-align:center}
- .paintMenu small{font-size:10.5px;line-height:14px}
- .paintCaption{max-width:calc(91vw - 36px);font-size:11.5px;line-height:15px}
- .plane .stageInfo{max-width:calc(100% - 20px)}
+ .plane:not(.large){height:calc(39vw + 176px)}
+ .plane:not(.large) .spin{inset:102px 0 58px}
+ .plane.large .spin{inset:80px 0 80px}
+ .plane .stageInfo{max-width:calc(100% - 24px)}
  .plane.large .stageInfo h2{font-size:20px}
+ .paintOpen{min-height:39px;font-size:13px;gap:5px;padding:0 10px 0 12px}
+ .paintCaption{font-size:12px}
+ .paintCaption span{font-size:11px}
+ .paintHead{padding:17px 15px 13px}
+ .paintHead h2{font-size:20px}
+ .paintHead p{font-size:13px}
+ .paintGrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 12px 16px;gap:8px}
+ .paintGrid button{padding:10px 8px 12px;gap:2px;border-radius:12px}
+ .paintGrid img{height:clamp(57px,18vw,98px)}
+ .paintGrid i{top:4px;right:4px;width:16px;font:600 11px/16px Arial}
+ .paintGrid strong{font-size:13px}
+ .paintGrid small{font-size:11px}
+ .plane.large .tools{gap:4px;left:10px;right:auto}
+ .plane.large .tools button{width:34px;height:34px}
+ .plane.large .paintOpen{bottom:14px;right:10px;min-height:34px}
 }
-@media(max-width:365px){
- .paintMenu{gap:4px;left:8px;right:8px}
- .paintMenu button{padding-inline:1px}
- .paintMenu span{font-size:11px}
- .paintCaption{font-size:11px}
+@media(max-width:380px){
+ .plane.large .paintOpen{padding:0 8px}
+ .plane.large .paintOpen svg:first-child{display:none}
+ .paintGrid small,.paintGrid small b{font-size:10px;letter-spacing:0}
+ .paintCaption span{display:block;margin:1px 0 0}
 }
 @media(max-height:540px) and (orientation:landscape){
- .plane.large .spin{inset:35px 0 49px}
- .plane.large .tools{left:12px;right:auto;bottom:12px}
+ .plane.large .spin{inset:38px 0 46px}
+ .plane.large .tools{left:12px;right:auto;bottom:10px}
  .plane.large .tools button{width:32px;height:32px}
- .plane.large .paintMenu{bottom:8px;left:auto;right:10px;gap:4px}
- .plane.large .paintMenu button{height:42px;padding:3px 9px;flex:none}
- .plane.large .paintMenu :is(img,strong),.plane.large .hint{display:none}
- .plane.large .paintMenu span{font-size:11px;text-align:center}
+ .plane.large .paintOpen{min-height:32px;bottom:10px}
  .plane.large .stageInfo{top:10px}
  .plane.large .paintCaption{display:none}
+ .paintHead{padding:10px 15px}
+ .paintHead h2{font-size:17px}
+ .paintHead p{margin-top:2px}
+ .paintGrid img{height:58px}
 }
 </style></head>
 <body>
@@ -420,8 +425,9 @@ body:has(dialog[open]){overflow:hidden}
 </div></header>
 <main id="app" class="wrap"></main>
 <dialog id="popup"></dialog>
+<dialog id="paintDialog" aria-labelledby="paintHeading"></dialog>
 <script>const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};</script>
-<script>const posters={"plane":"covers/plane.webp?v=9","business":"covers/business.webp?v=3","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=3","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=9","pod333":"covers/pod333.webp?v=8","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=9","mu350first":"covers/mu350first.webp?v=4","xl":"covers/xl.webp?v=3","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=9","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=9","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=11","b789yn":"covers/b789yn.webp?v=9","c909":"covers/c909.webp?v=9","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=9","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=9","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=9","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=9","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=9","a321fm":"covers/a321fm.webp?v=10","a21n":"covers/a21n.webp?v=9","b737":"covers/b737.webp?v=9","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=11","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=9","b738":"covers/b738.webp?v=9","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=11","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=9","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=9","b38mfm":"covers/b38mfm.webp?v=11","b38myn":"covers/b38myn.webp?v=9","p5942":"covers/p5942.webp?v=10","p5920":"covers/p5920.webp?v=10","p6128":"covers/p6128.webp?v=10","p323h":"covers/p323h.webp?v=10","p2002":"covers/p2002.webp?v=10","p7882":"covers/p7882.webp?v=10","p1111":"covers/p1111.webp?v=11","p123a":"covers/p123a.webp?v=10","p919a":"covers/p919a.webp?v=10","p657t":"covers/p657t.webp?v=10","p6452":"covers/p6452.webp?v=10","p9942":"covers/p9942.webp?v=10","p306f":"covers/p306f.webp?v=10","p8860":"covers/p8860.webp?v=10","p32hx":"covers/p32hx.webp?v=10","p5276":"covers/p5276.webp?v=10","p5683":"covers/p5683.webp?v=10","p5756":"covers/p5756.webp?v=10","p1382":"covers/p1382.webp?v=11"};
+<script>const posters={"plane":"covers/plane.webp?v=9","business":"covers/business.webp?v=3","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=3","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=9","pod333":"covers/pod333.webp?v=8","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=9","mu350first":"covers/mu350first.webp?v=4","xl":"covers/xl.webp?v=3","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=9","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=9","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=11","b789yn":"covers/b789yn.webp?v=9","c909":"covers/c909.webp?v=9","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=9","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=9","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=9","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=9","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=9","a21n":"covers/a21n.webp?v=9","b737":"covers/b737.webp?v=9","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=11","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=9","b738":"covers/b738.webp?v=9","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=11","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=9","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=9","b38mfm":"covers/b38mfm.webp?v=11","b38myn":"covers/b38myn.webp?v=9","p5949":"covers/p5949.webp?v=12","p5931":"covers/p5931.webp?v=12","p5943":"covers/p5943.webp?v=12","p5920":"covers/p5920.webp?v=12","p5937":"covers/p5937.webp?v=12","p5969":"covers/p5969.webp?v=12","p5976":"covers/p5976.webp?v=12","p7349":"covers/p7349.webp?v=12","p7882":"covers/p7882.webp?v=12","p2002":"covers/p2002.webp?v=12","p1111":"covers/p1111.webp?v=12","p919a":"covers/p919a.webp?v=12","p8977":"covers/p8977.webp?v=12","p8976":"covers/p8976.webp?v=12","p6635":"covers/p6635.webp?v=12","p8119":"covers/p8119.webp?v=12","p9942":"covers/p9942.webp?v=12","p8393":"covers/p8393.webp?v=12","p1316":"covers/p1316.webp?v=12","p1317":"covers/p1317.webp?v=12","p5809":"covers/p5809.webp?v=12","p1790":"covers/p1790.webp?v=12"};
 const rowViews={"aura":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"bl3510":{"labels":["正面","椅背","俯视"],"title":"三联座"},"bl3530":{"labels":["正面","椅背","俯视"],"title":"三联座"},"business":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"c100":{"labels":["正面","椅背","俯视"],"title":"三联座"},"cirrus":{"labels":["收屏","侧台与屏框","屏幕半开","展开","中央双座","俯视"],"title":"中央双座 · 反鱼骨"},"cirrus2":{"labels":["收起 · 后视","收起 · 俯视","侧台","半开","展开 · 后视","展开 · 俯视","展开 · 斜视","收起 · 斜视","储物格"],"title":"777 中央双座 · 反鱼骨"},"comacb":{"labels":["正面","中台","椅背","头枕升高"],"title":"并排双座"},"comace":{"labels":["正面","椅背","桌板展开","杯孔与支臂"],"title":"三联座 · 中座加宽"},"economy":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"evolys":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"gray":{"labels":["正面","椅背","俯视"],"title":"三联座"},"graybiz":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220b":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220e":{"labels":["正面","椅背","俯视"],"title":"三联座"},"kky140":{"labels":["正面","中台","椅背"],"title":"并排双座"},"kky421":{"labels":["二联座","三联座","椅背"],"title":"二联与三联座"},"millennium":{"labels":["正面","中台","椅背"],"title":"并排双座"},"miq":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央四联座"},"miq787":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央三联座"},"mu350first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"pinnacle":{"labels":["正面","椅背","俯视"],"title":"三联座"},"pod333":{"labels":["正面","侧台","双座背面","斜后方","后排脚部空间","过道侧"],"title":"中央双座"},"r4400":{"labels":["正面","中台","椅背"],"title":"并排双座"},"recline":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s5751":{"labels":["正面","椅背","俯视"],"title":"三联座"},"s6810":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s6810light":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s7070":{"labels":["正面","中台","椅背"],"title":"并排双座"},"spectrum":{"labels":["正面","椅背","俯视"],"title":"三联座"},"venus":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断"],"title":"中央双座 · 布局示意"},"weber":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"xl":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xl787":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xlopen":{"labels":["入口","双座","屏幕与脚舱","俯视","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"z300":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"zbrown":{"labels":["正面","椅背","俯视"],"title":"中央四联座"}};
 // 依据「修正海压1007」的东上航机队图鉴，机队数据截至 2026 年 12 月 21 日。
 // 宽体篇第 2–8 图，窄体篇第 3–14 图。构型编号沿用各图的编号。
@@ -432,11 +438,12 @@ const fleet = (() => {
   const maker = { A: '空客', B: '波音', C: '中国商飞' }
 
   function model(slug, name, variants) {
+    const family = name.slice(0,4)
     const totals = [...new Set(variants.map(v => v.total))].sort((a,b) => a-b)
     return {
-      slug, name, maker: maker[name[0]], seats: totals.join(' / '),
+      slug, name, family, maker: maker[name[0]], seats: totals.join(' / '),
       variants: variants.map(v => ({
-        ...v, plane: slug === 'a330' ? 'plane' : slug + suffix[v.airline]
+        ...v, plane: slug === 'a330' ? 'plane' : slug === 'a321' ? 'a321' : slug + suffix[v.airline]
       }))
     }
   }
@@ -548,7 +555,7 @@ const fleet = (() => {
       variant(MU, 1, 175, collins(20, 155)),
       variant(MU, 2, 178, collins(12, 166)),
       variant(MU, 3, 182, recaro(170, 'bl3510', 12)),
-      variant(FM, 3, 182, recaro(170, 'bl3510', 12), '', '上航湿租的 B-8976 采用天合联盟涂装，机身保留东航标识。')
+      variant(FM, 3, 182, recaro(170, 'bl3510', 12))
     ]),
     model('a21n', 'A321neo', [
       variant(MU, 1, 198, jiatai(186, 12))
@@ -581,7 +588,7 @@ const fleet = (() => {
   return [...wide,...narrow].map((item, id) => ({...item, id, group: id < wide.length ? 'wide' : 'narrow'}))
 })();
 
-const liveries=[{"key":"p5942","base":"plane","name":"东航60周年","reg":"B-5942","theme":"anniversary","info":"辉煌甲子，逐梦百年","ref":"https://flyteam.jp/registration/B-5942/livery/478"},{"key":"p5920","base":"plane","name":"上海世赛号","reg":"B-5920","theme":"skills","info":"第48届世界技能大赛","ref":"https://hea.china.com/articles/20260525/202605251877268.html"},{"key":"p6128","base":"a333","name":"金孔雀","reg":"B-6128","theme":"gold","info":"云南主题历史彩绘","ref":"https://commons.wikimedia.org/wiki/File:B-6128_-_China_Eastern_Airlines_-_Airbus_A330-343X_-_Yunnan_Peacock_Livery_-_SHA_(16857217756).jpg"},{"key":"p323h","base":"a359","name":"天津首交","reg":"B-323H","theme":"tianjin","info":"首架在中国完成和交付的 A350","ref":"https://www.airbus.com/en/newsroom/press-releases/2021-07-airbus-delivers-first-a350-from-its-widebody-completion-delivery"},{"key":"p2002","base":"b77w","name":"进博号","reg":"B-2002","theme":"ciie","info":"中国国际进口博览会","ref":"https://www.ciie.org/zbh/bqgffb/20200702/22474.html"},{"key":"p7882","base":"b77w","name":"国博号","reg":"B-7882","theme":"museum","info":"中国国家博物馆主题彩绘","ref":"https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202509/t20250930_29070.html"},{"key":"p1111","base":"b789fm","name":"上航第100架","reg":"B-1111","theme":"hundred","info":"上海航空第 100 架飞机，首架 787-9","ref":"https://wenhui.whb.cn/third/yidian/201809/22/214200.html"},{"key":"p123a","base":"c909","name":"一二三航空","reg":"B-123A","theme":"first909","info":"一二三航空首架 ARJ21，历史涂装","ref":"https://finance.people.com.cn/n1/2020/0628/c1004-31761285.html"},{"key":"p919a","base":"c919","name":"全球首架","reg":"B-919A","theme":"first919","info":"全球首架交付的 C919","ref":"https://news.sina.com.cn/o/2022-12-09/doc-imxvzymx1396381.shtml"},{"key":"p657t","base":"c919","name":"闪耀中国红","reg":"B-657T","theme":"red","info":"C919 机头主题标识","ref":"https://www.jetphotos.com/photo/12232462"},{"key":"p6452","base":"a319","name":"大美青海","reg":"B-6452","theme":"qinghai","info":"三江源主题彩绘","ref":"https://flyteam.jp/registration/B-6452/livery/1170"},{"key":"p9942","base":"a320","name":"大美青海","reg":"B-9942","theme":"qinghai","info":"三江源主题彩绘","ref":"https://www.planespotters.net/photo/1899608/b-9942-china-eastern-airlines-airbus-a320-214-wl"},{"key":"p306f","base":"a20n","name":"空客8888","reg":"B-306F","theme":"lucky","info":"机身序列号 8888，交付纪念贴花","ref":"https://www.planespotters.net/airframe/airbus-a320neo-b-306f-china-eastern-airlines/r6ky1z"},{"key":"a321fm","base":"a321","name":"天合联盟","reg":"B-8976","theme":"sky","info":"上航湿租，机身保留东航标识","ref":"https://www.planespotters.net/airframe/airbus-a321-200-b-8976-shanghai-airlines/34w140"},{"key":"p8860","base":"a321","name":"云锦东方","reg":"B-8860","theme":"bay","info":"云锦东方主题彩绘","ref":"https://www.planespotters.net/airframe/airbus-a321-200-b-8860-china-eastern-airlines/epw0gk"},{"key":"p32hx","base":"a21n","name":"东航首架","reg":"B-32HX","theme":"delivery","info":"首架档案 · 东航标准涂装，展示交付机号","ref":"https://finance.sina.com.cn/jjxw/2024-11-01/doc-incupqvh3321144.shtml"},{"key":"p5276","base":"b737","name":"金孔雀","reg":"B-5276","theme":"gold","info":"东航云南孔雀系列","ref":"https://www.jetphotos.com/photo/12129099"},{"key":"p5683","base":"b738","name":"金孔雀","reg":"B-5683","theme":"gold","info":"东航云南孔雀系列","ref":"https://sghexport.shobserver.com/html/baijiahao/2021/07/28/497833.html"},{"key":"p5756","base":"b738","name":"紫孔雀","reg":"B-5756","theme":"purple","info":"东航云南孔雀系列历史彩绘","ref":"https://www.planespotters.net/airframe/boeing-737-800-b-5756-china-eastern-airlines/e9jo8p"},{"key":"p1382","base":"b38mfm","name":"上航首架","reg":"B-1382","theme":"delivery","info":"首架档案 · 上航标准涂装，展示交付机号","ref":"https://www.ccaonline.cn/news/hot/375815.html"}];
+const liveries=[{"key":"p5949","base":"plane","name":"天合联盟涂装","reg":"B-5949","theme":"sky","page":9},{"key":"p5931","base":"plane","name":"人民网号","reg":"B-5931","theme":"media","page":9},{"key":"p5943","base":"plane","name":"东方网号","reg":"B-5943","theme":"media","page":9},{"key":"p5920","base":"plane","name":"技能成才号","reg":"B-5920","theme":"skills","page":10},{"key":"p5937","base":"plane","name":"亚冬号","reg":"B-5937","theme":"winter","page":10},{"key":"p5969","base":"a333","name":"天翼云号","reg":"B-5969","theme":"cloud","page":11},{"key":"p5976","base":"a333","name":"玩具总动员 · 欢乐假日号","reg":"B-5976","theme":"story","page":11},{"key":"p7349","base":"b77w","name":"上博号","reg":"B-7349","theme":"shanghai-museum","page":12},{"key":"p7882","base":"b77w","name":"国博号","reg":"B-7882","theme":"museum","page":12},{"key":"p2002","base":"b77w","name":"进博号","reg":"B-2002","theme":"ciie","page":12},{"key":"p1111","base":"b789fm","name":"上航第 100 架客机","reg":"B-1111","theme":"hundred","page":13},{"key":"p919a","base":"c919","name":"全球首架交付的 C919","reg":"B-919A","theme":"first919","page":15},{"key":"p8977","base":"a321","name":"天合联盟 · 东航","reg":"B-8977","theme":"sky","page":15},{"key":"p8976","base":"a321","name":"天合联盟 · 上航湿租","reg":"B-8976","theme":"sky","page":15},{"key":"p6635","base":"a320","name":"米奇米妮 · 奇妙号","reg":"B-6635","theme":"story","page":16},{"key":"p8119","base":"a320","name":"疯狂动物城号","reg":"B-8119","theme":"story","page":16},{"key":"p9942","base":"a320","name":"大美青海号","reg":"B-9942","theme":"qinghai","page":17},{"key":"p8393","base":"a320","name":"亚冬号","reg":"B-8393","theme":"winter","page":17},{"key":"p1316","base":"b738","name":"达菲 · 联萌号","reg":"B-1316","theme":"story","page":16},{"key":"p1317","base":"b738","name":"冰雪 · 奇缘号","reg":"B-1317","theme":"story","page":16},{"key":"p5809","base":"b737yn","name":"橙色孔雀","reg":"B-5809","theme":"orange","page":18},{"key":"p1790","base":"b738yn","name":"橙色孔雀","reg":"B-1790","theme":"orange","page":18}];
 const $=s=>document.querySelector(s),app=$('#app'),popup=$('#popup')
 const glyph={
  arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',next:'m9 5 7 7-7 7',
@@ -604,23 +611,50 @@ const detailUrl=(m,i=0)=>'#'+m.slug+(i?'/'+i:'')
 const shortAirline={'中国东方航空':'东航','上海航空':'上航','东航云南':'东航云南'}
 const makerNames={A:'Airbus',B:'Boeing',C:'COMAC'}
 const paintUrl=(url,key)=>url.split('?')[0]+(key?'?paint='+key:'')
-const specialsFor=m=>liveries.filter(p=>m.variants.some(v=>v.plane===p.base))
+const paintDialog=$('#paintDialog')
+// Each airframe has one source model. Its whole family shares one menu.
+const specialPlanes=liveries.map(p=>{
+ const model=fleet.find(m=>m.variants.some(v=>v.plane===p.base))
+ return {...p,model:model.name,slug:model.slug,family:model.family}
+})
+const specialsFor=m=>specialPlanes.filter(p=>p.family===m.family)
 function aircraftItem(m,v,requested){
- const standard=v.plane==='a321fm'?'a321':v.plane
- const label=standard==='a321'?'东航':shortAirline[v.airline]
- const options=[{key:standard,name:'标准涂装',info:label},...specialsFor(m)]
- const paint=options.find(p=>p.key===requested)||options.find(p=>p.key===v.plane)
- return {key:'plane',asset:paint.key,defaultKey:v.plane,options,paint,name:m.maker+' '+m.name,type:v.airline,count:v.total,layout:'构型 '+v.number}
+ const regular={key:v.plane,name:'标准涂装',model:m.name}
+ const options=[regular,...specialsFor(m)]
+ const paint=options.find(p=>p.key===requested)||regular
+ return {key:'plane',asset:paint.key,defaultKey:regular.key,options,paint,family:m.family,model:m.name,maker:m.maker,name:m.maker+' '+m.name,type:v.airline,count:v.total,layout:'构型 '+v.number}
 }
 function paintMenu(item){
- const options=item.options.map(p=>`<button type="button" data-do="paint" data-paint="${p.key}" aria-pressed="${p===item.paint}" title="${p.info}" aria-label="${p.name}，${p.reg||p.info}">
- <img src="${posters[p.key]}" alt="" draggable="false">
- <span>${p.name}<small>${p.reg||p.info}</small></span></button>`).join('')
- return `<div class="paintMenu" role="group" aria-label="选择机身涂装"><strong>涂装</strong>${options}</div>`
+ if(item.options.length===1)return ''
+ return `<button class="paintOpen" data-do="paints" type="button" aria-haspopup="dialog" aria-controls="paintDialog" aria-label="特殊涂装">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13C1 4 13 -1 20 7c4 5 0 10-5 8-3-1-4 1-3 3 1 5-8 3-9-5Z" stroke="currentColor" stroke-width="1.7"/><circle cx="7" cy="12" r="1.5" fill="#00aeaa"/><circle cx="10" cy="7" r="1.5" fill="#1b60ce"/><circle cx="16" cy="8.5" r="1.5" fill="#dd4354"/></svg>
+ 特殊涂装<span>${item.options.length-1}</span>${icon('next',15)}</button>`
+}
+function showPaints(m){
+ const {item}=m
+ const cards=item.options.map(p=>`<button type="button" data-paint="${p.key}" aria-pressed="${p.key===item.asset}">
+   <img src="${posters[p.key]}" draggable="false" alt="">
+   <strong>${p.name}</strong><small>${p.reg?'<b>'+p.reg+'</b> · ':''}${p.model}</small>
+   ${p.key===item.asset?'<i aria-hidden="true">✓</i>':''}</button>`).join('')
+ paintDialog.innerHTML=`<div class="paintHead"><div><h2 id="paintHeading">特殊涂装</h2><p>${item.family} 系列 · ${item.options.length-1} 架</p></div>
+ ${btn('close','关闭涂装选择')}</div><div class="paintGrid">${cards}</div>`
+ paintDialog.onclick=e=>{
+   const b=e.target.closest('button')
+   if(b?.dataset.paint)selectPaint(m,b.dataset.paint)
+   if(b||e.target===paintDialog)paintDialog.close()
+ }
+ paintDialog.showModal()
+ const chosen=paintDialog.querySelector('[aria-pressed=true]')
+ chosen.focus({preventScroll:true})
+ chosen.scrollIntoView({block:'nearest'})
+}
+function aircraftTitle(item){return item.maker+' '+item.paint.model}
+function cabinLabel(item){
+ return '客舱 · '+(item.model===item.paint.model?item.type:item.model+' · '+shortAirline[item.type])
 }
 function paintCaption(p){
  if(!p.reg)return ''
- return `<a href="${p.ref}" rel="noopener noreferrer" target="_blank" title="${p.reg} · 查看实机资料" aria-label="${p.info}，查看${p.reg}实机资料（新窗口）">${p.info}${icon('external',13)}</a>`
+ return `<strong>${p.name}</strong><span>${p.reg} · ${p.model}</span>`
 }
 function selectPaint(m,key){
  const item=m.item,p=item.options.find(x=>x.key===key)
@@ -631,11 +665,15 @@ function selectPaint(m,key){
  for(const root of new Set([m.original,m.root])){
    root.dataset.asset=key
    root.querySelector('.retry')?.remove()
-   for(const b of root.querySelectorAll('[data-paint]'))b.setAttribute('aria-pressed',b.dataset.paint===key)
+   root.querySelector('.stageInfo h2').textContent=aircraftTitle(item)
+   root.querySelector('.stageInfo p').textContent=cabinLabel(item)
    root.querySelector('.paintCaption').innerHTML=paintCaption(p)
+   root.querySelector('.spin').setAttribute('aria-label',aircraftTitle(item)+'，左右拖动旋转')
+   const expand=root.querySelector('[data-do=expand]')
+   if(expand)expand.setAttribute('aria-label',expand.title='放大查看'+aircraftTitle(item))
    const img=root.querySelector('.spin img'),canvas=root.querySelector('.spin canvas')
    img.src=posters[key];img.hidden=false
-   img.alt=item.name+'，'+p.name+'旋转模型'
+   img.alt=aircraftTitle(item)+'，'+p.name+'旋转模型'
    canvas.hidden=true;delete canvas.dataset.frame
  }
  history.replaceState(null,'',paintUrl(location.hash,key===item.defaultKey?'':key))
@@ -674,10 +712,10 @@ function bindSearch(){
  const terms=[m.name,m.slug,m.maker+code,m.maker+m.name,makerNames[m.name[0]]+code,cats[m.group][0]]
  const direct=terms.some(term=>norm(term).includes(q))
  const byCarrier=m.variants.some(v=>[v.airline,shortAirline[v.airline]].some(t=>norm(t).includes(q)))
- const paint=!direct&&!byCarrier&&specialsFor(m).find(p=>[p.name,p.reg,p.info].some(term=>norm(term).includes(q)))
- if(paint){
-   result.push(`<a href="${paintUrl(detailUrl(m),paint.key)}"><strong>${m.name}</strong><span>${paint.name} · ${paint.reg} ${icon('next',14)}</span></a>`)
-   continue
+ if(!direct&&!byCarrier){
+   const hits=specialPlanes.filter(p=>p.slug===m.slug&&[p.name,p.reg].some(term=>norm(term).includes(q)))
+   for(const p of hits)result.push(`<a href="${paintUrl(detailUrl(m),p.key)}"><strong>${m.name}</strong><span>${p.name} · ${p.reg} ${icon('next',14)}</span></a>`)
+   if(hits.length)continue
  }
  const i=direct?0:m.variants.findIndex(v=>[v.airline,shortAirline[v.airline],v.total+'座',...v.cabins.map(c=>c.type)].some(term=>term&&norm(term).includes(q)))
  if(i<0)continue
@@ -700,12 +738,12 @@ function bindSearch(){
  box.onclick=e=>{let a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route()}}
 }
 function stage(item,large=false,slug){
- const {key:k,name,type,count,layout,feature,asset}=item
- const plane=k==='plane'
+ const {key:k,type,count,layout,feature,asset}=item
+ const plane=k==='plane',name=plane?aircraftTitle(item):item.name
  const rowKey=slug==='b789'&&['xl','miq'].includes(asset)?asset+'787':asset
  const hasRows=!plane&&!large&&typeof rowViews!=='undefined'&&rowViews[rowKey]?.labels.length
  return `<section class="stage ${k} ${large?'large':''}" data-key="${k}" data-asset="${asset}">
- <div class="stageInfo"><h2>${name}</h2><p>${plane?'客舱 · ':''}${type}</p>
+ <div class="stageInfo"><h2>${name}</h2><p>${plane?cabinLabel(item):type}</p>
  <div class="spec"><b>${count} 座</b><span>${layout}</span>${feature?`<span>${feature}</span>`:''}</div>
  ${plane?`<div class="paintCaption" aria-live="polite">${paintCaption(item.paint)}</div>`:''}</div>
  <div class="spin" tabindex="0" role="slider" aria-label="${name}，左右拖动旋转" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img src="${posters[asset]}" alt="${name}${plane?'，'+item.paint.name:''}旋转模型" draggable="false"></div>
@@ -728,13 +766,13 @@ function detail(m,v,items){return `<div class="detailHead"><a class="backText" h
  ${choices(m,v)}
  <div class="all"><button id="playAll">${icon('play',16)} 全部播放</button><button id="resetAll">${icon('reset',16)} 全部复位</button></div></div>
  <div class="exhibit seats-${v.cabins.length}">${items.map(item=>stage(item,false,m.slug)).join('')}</div>
- <p class="footnote">${v.plane!=='a321fm'&&v.note||''}涂装按实机资料近似还原，可独立切换。所选客舱构型不代表该机号的实际配置。</p>`}
+ <p class="footnote">${v.note}${items[0].options.length>1?'特殊涂装按 '+m.family+' 系列收录，机身与客舱可独立查看。':''}</p>`}
 
 let models=[],active=null,raf=0,last=0
 const count=576, revolution=9600
 const wrapFrame=x=>((Math.round(x)%count)+count)%count
-const revision=key=>['b737fm','b738fm','b38mfm','b789fm','p1111','p1382'].includes(key)?'?v=11':
- liveries.some(p=>p.key===key)||key.endsWith('fm')?'?v=10':
+const revision=key=>liveries.some(p=>p.key===key)?'?v=12':
+ key.endsWith('fm')?'?v=11':
  fleet.some(m=>m.variants.some(v=>v.plane===key))?'?v=9':
  key==='pod333'?'?v=8':['mu350first','first'].includes(key)?'?v=4':'?v=3';
 // Tracks store premultiplied color above a grayscale matte. Share one GPU
@@ -1049,7 +1087,7 @@ function connect(m){
  m.root.onclick=e=>{
  const a=e.target.closest('button')?.dataset.do
  if(!a)return
- if(a==='paint'){selectPaint(m,e.target.closest('button').dataset.paint);return}
+ if(a==='paints'){showPaints(m);return}
  if(a==='play'){m.v=0;m.play=!m.play}
  if(a==='reset')reset(m)
  if(a==='expand')showBig(m)
@@ -1066,10 +1104,12 @@ function bindViewer(m,items){
  $('#playAll').onclick=()=>{const go=!models.every(m=>m.play);models.forEach(m=>{m.v=0;m.play=go});refresh()}
  $('#resetAll').onclick=()=>{models.forEach(reset);refresh()}
  const airline=$('#airline'),variant=$('#variant')
- if(airline)airline.onchange=()=>{location.hash=detailUrl(m,m.variants.findIndex(x=>x.airline===airline.value))}
- if(variant)variant.onchange=()=>{location.hash=paintUrl(detailUrl(m,Number(variant.value)),items[0].asset===items[0].defaultKey?'':items[0].asset)}
+ const changeCabin=i=>{location.hash=paintUrl(detailUrl(m,i),items[0].paint.reg?items[0].asset:'')}
+ if(airline)airline.onchange=()=>changeCabin(m.variants.findIndex(x=>x.airline===airline.value))
+ if(variant)variant.onchange=()=>changeCabin(Number(variant.value))
 }
 function route(){
+ if(paintDialog.open)paintDialog.close()
  if(popup.open)popup.close()
  for(const m of models)dispose(m)
  active=null;models=[]
@@ -1082,7 +1122,9 @@ function route(){
  document.title=(m?.name||cats[group]?.[0]||'机型与座椅')+' · 翼览'
  if(m){
  const v=m.variants[Number(id)]||m.variants[0]
- const items=[aircraftItem(m,v,new URLSearchParams(query).get('paint')),...v.cabins]
+ const key=new URLSearchParams(query).get('paint')
+ const items=[aircraftItem(m,v,key==='a321fm'?'p8976':key),...v.cabins]
+ if(key&&key!==items[0].paint.key)history.replaceState(null,'',paintUrl(location.hash,items[0].paint.reg?items[0].asset:''))
  const focus=document.activeElement?.id
  app.innerHTML=detail(m,v,items)
  bindViewer(m,items)
@@ -1099,10 +1141,10 @@ $('#help').onclick=()=>{
  popup.className='guide'
  popup.innerHTML=`<div class="corner">${btn('close','关闭')}</div><h2>使用说明</h2>
  <h3>查看机型</h3><p>按宽体或窄体浏览，也可以搜索机型、航空公司或座椅型号。若机型有多个版本，可在详情页上方切换航司和构型。相同座位数也可能搭配不同座椅。</p>
- <h3>选择涂装</h3><p>点飞机下方的缩略图切换外观，放大后也能选。可按机号或彩绘名称搜索。首架档案展示交付机号，部分沿用标准涂装。</p>
+ <h3>选择涂装</h3><p>在机型页点「特殊涂装」，按名称、机号和缩略图选择。一个系列共用一份列表，切换客舱会保留当前涂装。选「标准涂装」可恢复原外观。</p>
  <h3>旋转与放大</h3><p>在飞机或座椅上左右拖动，或用键盘方向键逐帧查看。点播放自动旋转，点复位回到初始角度。右上角的放大按钮可进入单独展示。</p>
  <h3>查看座组</h3><p>点座椅卡片上的「看座组」，用箭头按钮或键盘左右键切换视角。手机上也可以左右滑动座组图。</p>
- <h3>图鉴说明</h3><p>本图鉴为非官方展示。机型和座椅参考小红书作者「修正海压1007」的东上航机队系列，资料截至 2026 年 12 月 21 日。模型为近似还原，实际配置以航司为准。</p>`
+ <h3>图鉴说明</h3><p>本图鉴为非官方展示。机型和座椅参考小红书作者「修正海压1007」的东上航机队系列。特殊涂装仅收录宽体篇第 9–13 图、窄体篇第 15–18 图中的 22 架，按实拍补充细节。三维模型为近似还原。</p>`
  popup.querySelector('button').onclick=()=>popup.close();popup.showModal()
 }
 const full=$('#screen')
