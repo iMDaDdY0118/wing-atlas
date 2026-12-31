@@ -304,6 +304,55 @@ body:has(dialog[open]){overflow:hidden}
  .chooser select{font-size:12px;padding-left:8px;padding-right:23px}
  .chooser svg{right:6px}
 }
+
+/* When the seat count sits alongside the controls, leave it the middle space. */
+.tools .rowButton{width:auto;padding:0 14px;white-space:nowrap;background:#e8f1ff;color:#135cc6;border-color:#cddffc;font-size:13px;font-weight:600}
+@media(min-width:1100px){
+ .exhibit:is(.seats-3,.seats-4) .tools:has(.rowButton){right:15px}
+ .exhibit:is(.seats-3,.seats-4) .rowButton{margin-left:auto;padding:0 11px}
+ .exhibit.seats-4 .tools:has(.rowButton){gap:6px}
+ .exhibit.seats-4 .tools:has(.rowButton) button:not(.rowButton){width:35px;height:35px}
+ .exhibit.seats-4 .stage:not(.plane):has(.rowButton) .spec{left:86px}
+}
+@media(min-width:681px) and (max-width:1099px){
+ .exhibit .tools:has(.rowButton){right:15px}
+ .exhibit .rowButton{margin-left:auto}
+}
+@media(min-width:1100px) and (max-width:1330px){
+ .exhibit.seats-4:has(.rowButton) .stage:not(.plane) .spec{left:0;bottom:46px}
+ .exhibit.seats-4:has(.rowButton) .stage:not(.plane) .spin{bottom:100px}
+}
+@media(max-width:680px){
+ .tools .rowButton{font-size:12px;padding:0 10px}
+ .exhibit:is(.seats-1,.seats-3) .stage:last-child:has(.rowButton) .spin{bottom:45px}
+}
+@media(max-width:374px){
+ .tools:has(.rowButton){gap:4px}
+ .tools .rowButton{padding:0 6px}
+}
+.rowViewer{width:min(94vw,960px);max-width:none;max-height:96dvh}
+.rowGallery{height:min(94dvh,96vw + 140px,1040px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at center,#fff 30%,#e9f1fb)}
+.rowHeading{padding:21px 70px 4px 26px}
+.rowHeading h2{font-size:clamp(18px,2.2vw,24px);line-height:1.3}
+.rowHeading p{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.45}
+.rowImage{position:relative;min-width:0;min-height:0}
+.rowImage video{width:100%;height:100%;object-fit:contain;background:#eff3f9}
+.rowImage img{display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.rowImage [hidden]{display:none}
+.rowNav{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 16px 21px}
+.rowNav button{width:44px;height:44px;flex-shrink:0;background:#fff;border:1px solid #d3e0f0}
+.rowNav [role=status]{display:grid;gap:4px;min-width:min(150px,44vw);text-align:center;font-size:15px}
+.rowNav span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(hover:hover){
+ .tools .rowButton:hover,.rowNav button:hover{background:var(--blue);border-color:var(--blue);color:white}
+}
+@media(max-width:680px),(max-height:540px){
+ .rowViewer{border-radius:18px}
+ .rowHeading{padding:16px 54px 2px 17px}
+ .rowHeading p{font-size:12px;margin-top:4px}
+ .rowNav{gap:12px;padding:4px 12px 14px}
+ .rowNav [role=status]{font-size:14px}
+}
 </style></head>
 <body>
 <header><div class="wrap bar">
@@ -316,7 +365,8 @@ body:has(dialog[open]){overflow:hidden}
 <main id="app" class="wrap"></main>
 <dialog id="popup"></dialog>
 <script>const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};</script>
-<script>const posters={"plane":"covers/plane.webp","business":"covers/business.webp","economy":"covers/economy.webp","aura":"covers/aura.webp","weber":"covers/weber.webp","cirrus":"covers/cirrus.webp","z300":"covers/z300.webp","a333":"covers/a333.webp","evolys":"covers/evolys.webp","xlopen":"covers/xlopen.webp","zbrown":"covers/zbrown.webp","a359":"covers/a359.webp","mu350first":"covers/mu350first.webp?v=2","xl":"covers/xl.webp","miq":"covers/miq.webp","pinnacle":"covers/pinnacle.webp","b77w":"covers/b77w.webp","venus":"covers/venus.webp","cirrus2":"covers/cirrus2.webp","b789":"covers/b789.webp","first":"covers/first.webp?v=2","b789fm":"covers/b789fm.webp","b789yn":"covers/b789yn.webp","c909":"covers/c909.webp","kky421":"covers/kky421.webp","c919":"covers/c919.webp?v=2","comacb":"covers/comacb.webp","comace":"covers/comace.webp","a319":"covers/a319.webp?v=2","r4400":"covers/r4400.webp","bl3510":"covers/bl3510.webp","graybiz":"covers/graybiz.webp","gray":"covers/gray.webp","a320":"covers/a320.webp","millennium":"covers/millennium.webp","spectrum":"covers/spectrum.webp","a20n":"covers/a20n.webp","bl3530":"covers/bl3530.webp","jt220b":"covers/jt220b.webp","jt220e":"covers/jt220e.webp","a321":"covers/a321.webp","a321fm":"covers/a321fm.webp","a21n":"covers/a21n.webp","b737":"covers/b737.webp","s6810":"covers/s6810.webp","s5751":"covers/s5751.webp","b737fm":"covers/b737fm.webp","s7070":"covers/s7070.webp","c100":"covers/c100.webp","b737yn":"covers/b737yn.webp","b738":"covers/b738.webp","s6810light":"covers/s6810light.webp","b738fm":"covers/b738fm.webp","recline":"covers/recline.webp","b738yn":"covers/b738yn.webp","kky140":"covers/kky140.webp","b38m":"covers/b38m.webp","b38mfm":"covers/b38mfm.webp","b38myn":"covers/b38myn.webp"};
+<script>const posters={"plane":"covers/plane.webp?v=3","business":"covers/business.webp?v=3","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=3","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=3","pod333":"covers/pod333.webp?v=8","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=3","mu350first":"covers/mu350first.webp?v=4","xl":"covers/xl.webp?v=3","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=3","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=3","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=3","b789yn":"covers/b789yn.webp?v=3","c909":"covers/c909.webp?v=3","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=3","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=3","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=3","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=3","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=3","a321fm":"covers/a321fm.webp?v=3","a21n":"covers/a21n.webp?v=3","b737":"covers/b737.webp?v=3","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=3","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=3","b738":"covers/b738.webp?v=3","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=3","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=3","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=3","b38mfm":"covers/b38mfm.webp?v=3","b38myn":"covers/b38myn.webp?v=3"};
+const rowViews={"aura":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"bl3510":{"labels":["正面","椅背","俯视"],"title":"三联座"},"bl3530":{"labels":["正面","椅背","俯视"],"title":"三联座"},"business":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"c100":{"labels":["正面","椅背","俯视"],"title":"三联座"},"cirrus":{"labels":["收屏","侧台与屏框","屏幕半开","展开","中央双座","俯视"],"title":"中央双座 · 反鱼骨"},"cirrus2":{"labels":["收起 · 后视","收起 · 俯视","侧台","半开","展开 · 后视","展开 · 俯视","展开 · 斜视","收起 · 斜视","储物格"],"title":"777 中央双座 · 反鱼骨"},"comacb":{"labels":["正面","中台","椅背","头枕升高"],"title":"并排双座"},"comace":{"labels":["正面","椅背","桌板展开","杯孔与支臂"],"title":"三联座 · 中座加宽"},"economy":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"evolys":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"gray":{"labels":["正面","椅背","俯视"],"title":"三联座"},"graybiz":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220b":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220e":{"labels":["正面","椅背","俯视"],"title":"三联座"},"kky140":{"labels":["正面","中台","椅背"],"title":"并排双座"},"kky421":{"labels":["二联座","三联座","椅背"],"title":"二联与三联座"},"millennium":{"labels":["正面","中台","椅背"],"title":"并排双座"},"miq":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央四联座"},"miq787":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央三联座"},"mu350first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"pinnacle":{"labels":["正面","椅背","俯视"],"title":"三联座"},"pod333":{"labels":["正面","侧台","双座背面","斜后方","后排脚部空间","过道侧"],"title":"中央双座"},"r4400":{"labels":["正面","中台","椅背"],"title":"并排双座"},"recline":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s5751":{"labels":["正面","椅背","俯视"],"title":"三联座"},"s6810":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s6810light":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s7070":{"labels":["正面","中台","椅背"],"title":"并排双座"},"spectrum":{"labels":["正面","椅背","俯视"],"title":"三联座"},"venus":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断"],"title":"中央双座 · 布局示意"},"weber":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"xl":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xl787":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xlopen":{"labels":["入口","双座","屏幕与脚舱","俯视","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"z300":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"zbrown":{"labels":["正面","椅背","俯视"],"title":"中央四联座"}};
 // 依据「修正海压1007」的东上航机队图鉴，机队数据截至 2026 年 12 月 21 日。
 // 宽体篇第 2–8 图，窄体篇第 3–14 图。构型编号沿用各图的编号。
 // 同一航司的同一构型可能有多种座椅产品，用航司、构型编号与座椅版本共同区分。
@@ -343,16 +393,16 @@ const fleet = (() => {
   function economy(asset, type, count, layout, feature = '') {
     return { key: 'economy', name: '经济舱', asset, type, count, layout, feature }
   }
-  function miniPod(c, y) {
+  function miniPod(c, y, asset='business') {
     return [
-      business('business', 'Collins MiniPod', c, '2-2-2', '斜躺式'),
+      business(asset, 'Collins MiniPod', c, '2-2-2', '斜躺式'),
       economy('economy', 'Safran 5750', y, '2-4-2', '无个人屏幕')
     ]
   }
-  function vantage(c, w, y, layout) {
+  function vantage(c, w, y, layout, asset='xl787') {
     const cabins = [
       {key:'deluxe', name:'豪华公务舱', asset:'first', type:'Thompson Vantage First', count:4, layout:'1-2-1', feature:'套间'},
-      business('xl', 'Thompson Vantage XL', c, '1-2-1', '带门')
+      business(asset, 'Thompson Vantage XL', c, '1-2-1', '带门')
     ]
     if (w) cabins.push({key:'premium', name:'超级经济舱', asset:'miq', type:'Collins MiQ', count:w, layout, feature:''})
     cabins.push(economy('pinnacle', 'Collins Pinnacle', y, '3-3-3'))
@@ -371,7 +421,7 @@ const fleet = (() => {
       ])
     ]),
     model('a333', 'A330-300', [
-      variant(MU, 1, 300, miniPod(38, 262)),
+      variant(MU, 1, 300, miniPod(38, 262, 'pod333')),
       variant(MU, 2, 300, [
         business('evolys', 'STELIA Evolys', 38, '2-2-2', '斜躺式'),
         economy('z300', 'Safran Z300', 262, '2-4-2', '个人屏幕')
@@ -383,7 +433,7 @@ const fleet = (() => {
       ], '', '公务舱后方的 4 排优选经济舱采用与经济舱相同的座椅，排距更宽。')
     ]),
     model('a359', 'A350-900', [
-      variant(MU, 1, 288, vantage(36, 32, 216, '2-4-2').map(c=>c.key==='deluxe'?{...c,asset:'mu350first',feature:'双扇门套间'}:c))
+      variant(MU, 1, 288, vantage(36, 32, 216, '2-4-2','xl').map(c=>c.key==='deluxe'?{...c,asset:'mu350first',feature:'带门套间'}:c))
     ]),
     model('b77w', 'B777-300ER', [
       variant(MU, 1, 316, [
@@ -550,15 +600,18 @@ function bindSearch(){
  input.parentNode.onfocusout=e=>{if(!input.parentNode.contains(e.relatedTarget))box.hidden=true}
  box.onclick=e=>{let a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route()}}
 }
-function stage(item,large=false){
+function stage(item,large=false,slug){
  const {key:k,name,type,count,layout,feature,asset}=item
  const plane=k==='plane'
+ const rowKey=slug==='b789'&&['xl','miq'].includes(asset)?asset+'787':asset
+ const hasRows=!plane&&!large&&typeof rowViews!=='undefined'&&rowViews[rowKey]?.labels.length
  return `<section class="stage ${k} ${large?'large':''}" data-key="${k}" data-asset="${asset}">
  <div class="stageInfo"><h2>${name}</h2><p>${type}</p>
  <div class="spec"><b>${count} 座</b><span>${layout}</span>${feature?`<span>${feature}</span>`:''}</div></div>
  <div class="spin" tabindex="0" role="slider" aria-label="${name}，左右拖动旋转" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img src="${posters[asset]}" alt="${name}旋转模型" draggable="false"></div>
  <div class="corner">${large?btn('close','退出放大'):btn('expand','放大查看'+name)}</div>
- <div class="tools">${btn('play','自动旋转')}${btn('reset','复位')}${large?btn('minus','缩小')+btn('plus','放大'):''}</div>
+ <div class="tools">${btn('play','自动旋转')}${btn('reset','复位')}${large?btn('minus','缩小')+btn('plus','放大'):''}
+ ${hasRows?`<button class="rowButton" data-do="rows" data-row="${rowKey}" aria-haspopup="dialog" aria-label="看座组，${name}">看座组</button>`:''}</div>
  ${plane||large?`<div class="hint">${icon('orbit',22)} 左右拖动旋转</div>`:''}</section>`
 }
 function choices(m,v){
@@ -573,13 +626,13 @@ function choices(m,v){
 function detail(m,v,items){return `<div class="detailHead"><a class="backText" href="#${m.group}">${icon('back',18)} ${cats[m.group][0]}</a>
  ${choices(m,v)}
  <div class="all"><button id="playAll">${icon('play',16)} 全部播放</button><button id="resetAll">${icon('reset',16)} 全部复位</button></div></div>
- <div class="exhibit seats-${v.cabins.length}">${items.map(item=>stage(item)).join('')}</div>
+ <div class="exhibit seats-${v.cabins.length}">${items.map(item=>stage(item,false,m.slug)).join('')}</div>
  <p class="footnote">${v.note||''}座椅与涂装按参考画面近似还原，实际配置以航司为准。</p>`}
 
 let models=[],active=null,raf=0,last=0
 const count=576, revolution=9600
 const wrapFrame=x=>((Math.round(x)%count)+count)%count
-const revision=key=>['a319','c919','mu350first','first'].includes(key)?'?v=2':'';
+const revision=key=>key==='pod333'?'?v=8':['mu350first','first'].includes(key)?'?v=4':'?v=3';
 // Tracks store premultiplied color above a grayscale matte. Share one GPU
 // compositor across the five viewers and retain the full resolution poster.
 function compositor(){
@@ -782,9 +835,72 @@ function showBig(m){
  m.root=popup.firstElementChild;connect(m);refresh()
  popup.showModal()
 }
+function showRows(key,item){
+ const {title,labels:angles}=rowViews[key]
+ const labels=key==='cirrus2'?['双屏开合 · 两个视角',...angles]:angles
+ const total=labels.length
+ // Suspend both players behind the gallery without changing their play flags.
+ active=popup
+ popup.className='rowViewer'
+ popup.setAttribute('aria-labelledby','rowTitle')
+ popup.innerHTML=`<section class="rowGallery">
+ <div class="corner">${btn('close','关闭座组图')}</div>
+ <div class="rowHeading"><h2 id="rowTitle">${title}</h2><p>${item.name} · ${item.type} · ${item.layout}</p></div>
+ <div class="rowImage"><img draggable="false">${key==='cirrus2'?'<video aria-label="777 中间两席屏幕开合演示" playsinline controls muted loop preload="metadata" src="assets/rows/cirrus2.mp4"></video>':''}<button class="retry" hidden>加载失败，点此重试</button></div>
+ <div class="rowNav">${total>1?btn('previous','上一视角','back'):''}
+ <div role="status" aria-atomic="true"><b></b><span></span></div>
+ ${total>1?btn('next','下一视角','arrow'):''}</div></section>`
+ const gallery=popup.firstElementChild
+ const movie=gallery.querySelector('video')
+ const img=gallery.querySelector('img'),retry=gallery.querySelector('.retry')
+ let index=0
+ function show(i){
+   index=(i+total)%total
+   gallery.querySelector('b').textContent=labels[index]
+   gallery.querySelector('span').textContent=`${index+1} / ${total}`
+   retry.hidden=true
+   if(movie){
+     movie.hidden=index!==0
+     if(!index){
+       img.hidden=true
+       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)movie.play().catch(()=>{})
+       return
+     }
+     movie.pause()
+   }
+   img.hidden=false
+   img.alt=title+'，'+labels[index]
+   img.src=`assets/rows/${key}-${movie?index-1:index}.webp`
+ }
+ img.onerror=()=>{img.hidden=true;retry.hidden=false}
+ retry.onclick=()=>show(index)
+ gallery.querySelector('[data-do=close]').onclick=()=>popup.close()
+ if(total>1){
+   gallery.querySelector('[data-do=previous]').onclick=()=>show(index-1)
+   gallery.querySelector('[data-do=next]').onclick=()=>show(index+1)
+   popup.onkeydown=e=>{
+     if(e.altKey||e.metaKey||e.ctrlKey||e.target===movie)return
+     const target={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:total-1}[e.key]
+     if(target!==undefined){e.preventDefault();show(target)}
+   }
+   let start=null
+   img.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+   img.ontouchend=e=>{
+     if(!start)return
+     const touch=e.changedTouches[0],dx=touch.clientX-start.clientX
+     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(touch.clientY-start.clientY))show(index+(dx<0?1:-1))
+     start=null
+   }
+ }
+ show(0)
+ popup.showModal()
+}
 popup.onclose=()=>{
  if(popup.open)return
- if(active){
+ popup.onkeydown=null
+ popup.removeAttribute('aria-labelledby')
+ if(active===popup){active=null;refresh()}
+ else if(active){
  const m=active;active=null;m.root=m.original;m.zoom=1;m.frame=-1;m.drag=false
  attachSurface(m);refresh()
  }
@@ -831,6 +947,7 @@ function connect(m){
  if(a==='play'){m.v=0;m.play=!m.play}
  if(a==='reset')reset(m)
  if(a==='expand')showBig(m)
+ if(a==='rows')showRows(e.target.closest('button').dataset.row,m.item)
  if(a==='close')popup.close()
  if(a==='retry'){dispose(m);m.closed=false;m.root.querySelector('.retry')?.remove();loadTurn(m);m.frame=-1;draw(m)}
  if(a==='plus'||a==='minus')zoom(m.zoom+(a==='plus'?.2:-.2))
@@ -876,6 +993,7 @@ $('#help').onclick=()=>{
  popup.innerHTML=`<div class="corner">${btn('close','关闭')}</div><h2>使用说明</h2>
  <h3>查看机型</h3><p>按宽体或窄体浏览，也可以搜索机型、航空公司或座椅型号。若机型有多个版本，可在详情页上方切换航司和构型。相同座位数也可能搭配不同座椅。</p>
  <h3>旋转与放大</h3><p>在飞机或座椅上左右拖动，或用键盘方向键逐帧查看。点播放自动旋转，点复位回到初始角度。右上角的放大按钮可进入单独展示。</p>
+ <h3>查看座组</h3><p>点座椅卡片上的「看座组」，用箭头按钮或键盘左右键切换视角。手机上也可以左右滑动座组图。</p>
  <h3>图鉴说明</h3><p>本图鉴为非官方展示。机型和座椅参考小红书作者「修正海压1007」的东上航机队系列，资料截至 2026 年 12 月 21 日。模型为近似还原，实际配置以航司为准。</p>`
  popup.querySelector('button').onclick=()=>popup.close();popup.showModal()
 }
