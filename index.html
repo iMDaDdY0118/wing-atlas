@@ -16,7 +16,7 @@ a,button{touch-action:manipulation}
 svg{display:block;flex-shrink:0}
 .wrap{width:min(1280px,100% - var(--side)*2);margin:auto}
 header{background:#fff;border-bottom:1px solid var(--border)}
-.bar,.logo,.actions,nav,.headline,.backTitle,.search,.count,.coverLabel,.view,.feature,.featuredTitle,.tileHead,.tileFoot,.detailHead,.backText,.all,.tools,.hint,.spec,.badge,#matches a,#matches span{display:flex;align-items:center}
+.bar,.logo,.actions,nav,.headline,.backTitle,.search,.count,.coverLabel,.tileHead,.tileFoot,.detailHead,.backText,.all,.tools,.hint,.spec,.badge,#matches a,#matches span{display:flex;align-items:center}
 .bar{height:78px;justify-content:space-between;position:relative}
 .logo{gap:9px}
 .logo strong{font-size:24px;letter-spacing:1px;font-weight:750}
@@ -52,15 +52,8 @@ h1{font-size:clamp(32px,3.1vw,46px);letter-spacing:.02em;line-height:1.24;font-w
 h2{font-size:24px}
 .coverLabel h2{font-size:clamp(32px,2.85vw,44px);letter-spacing:.04em;line-height:1.15;margin-top:8px}
 .go{width:52px;height:52px;border:1.2px solid #fffc;background:#ffffff15;backdrop-filter:blur(8px)}
-.feature{gap:24px;background:linear-gradient(110deg,#e1ecff 0,#f0f5fd 23%,white 50%);border:1px solid #dce4f1;padding:0 32px 0 26px;margin-top:var(--gap);border-radius:19px;min-height:105px;overflow:hidden}
-.preview{display:flex;align-items:center;justify-content:center;height:100px;width:165px}
-.preview img{width:105px;filter:drop-shadow(0 5px 4px #15274b26);transition:transform .35s}
-.preview img+img{margin-left:-24px;width:98px}
-.featuredTitle{gap:13px}
-.featuredTitle b{font-size:23px;letter-spacing:-.4px}
 .badge{font-size:12px;border-radius:6px;background:#e5efff;color:#135cc6;line-height:1.6;font-weight:600;padding:2px 8px;white-space:nowrap}
-.feature p,.tile p,.stageInfo p{color:var(--muted);font-size:15px;line-height:1.45;margin-top:6px}
-.view{margin-left:auto;gap:14px;background:#142d52;color:#fff;font-size:15px;padding:12px 23px;border-radius:50px;transition:.2s}
+.tile p,.stageInfo p{color:var(--muted);font-size:15px;line-height:1.45;margin-top:6px}
 .backTitle{gap:18px}
 .back{border:1px solid var(--border);background:white}
 .backTitle em{font-size:15px;font-style:normal;color:var(--muted);margin-top:8px}
@@ -139,16 +132,15 @@ body:has(dialog[open]){overflow:hidden}
  .category:hover img{transform:scale(1.024)}
  .category:hover .go{background:white;color:var(--navy)}
  .actions button:hover,.tools button:hover,.corner button:hover,.all button:hover,.back:hover{background:#e6eef8;color:#124aa2}
- .feature:hover .view,#playAll:hover{background:#0849b1}
- .feature:hover img{transform:translateY(-3px)}
- .ready:hover,.feature:hover{border-color:#94b6ef;box-shadow:0 8px 28px #17334f0d}
+ #playAll:hover{background:#0849b1}
+ .ready:hover{border-color:#94b6ef;box-shadow:0 8px 28px #17334f0d}
  .ready:hover .profile{transform:translateY(-5px)}
  nav a:hover,.backText:hover{color:var(--blue)}
 }
 
 @media(min-width:1100px) and (max-height:820px){
  .bar{height:66px}.headline{margin:26px 0 21px}h1{font-size:36px}
- .category{aspect-ratio:1.43}.feature{min-height:86px}.preview{height:86px}.preview img{width:94px}.preview img+img{width:85px}
+ .category{aspect-ratio:1.43}
  .detailHead{margin:14px 0}.stage:not(.large){height:265px}.plane:not(.large){height:290px}.footnote{margin-top:15px}
 }
 @media(max-width:1099px){
@@ -168,9 +160,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:880px){
  .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
- .feature{padding:0 20px;gap:15px}
- .preview{width:130px}
- .preview img{width:93px}.preview img+img{width:84px}
  .headline{margin:30px 0 22px}
  nav{gap:28px}.bar{height:68px}
  .exhibit{gap:14px}
@@ -208,10 +197,7 @@ body:has(dialog[open]){overflow:hidden}
  .count{top:6%;padding:6px 10px}
  .count svg{width:14px;height:14px}
  .go{width:39px;height:39px}.go svg{width:21px}
- .feature{min-height:78px;padding:0 12px;gap:9px;border-radius:16px}
- .feature p{font-size:12px;margin-top:4px}.featuredTitle{gap:7px}.featuredTitle b{font-size:18px}
- .preview{width:67px;height:76px}.preview img{width:78px}.preview img+img{display:none}
- .view{padding:8px}.view span{display:none}.badge{font-size:11px;padding:2px 6px}
+ .badge{font-size:11px;padding:2px 6px}
  .backTitle{gap:10px}.back{width:34px;height:34px}.backTitle em{display:none}
  .tile{padding:12px 12px 14px;border-radius:15px}
  .tileHead{font-size:12px}.tileFoot h2{font-size:clamp(14px,3.9vw,18px);letter-spacing:-.5px}
@@ -240,7 +226,6 @@ body:has(dialog[open]){overflow:hidden}
  .guide{padding:25px}
 }
 @media(max-width:374px){
- .preview{display:none}.feature{padding:12px 16px}
  .catalog{grid-template-columns:1fr}.tile{padding:17px 22px}.tileFoot h2{font-size:21px}
  .all button{padding:8px 7px}.backText{font-size:13px}
 }
@@ -365,7 +350,7 @@ body:has(dialog[open]){overflow:hidden}
 <main id="app" class="wrap"></main>
 <dialog id="popup"></dialog>
 <script>const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};</script>
-<script>const posters={"plane":"covers/plane.webp?v=3","business":"covers/business.webp?v=3","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=3","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=3","pod333":"covers/pod333.webp?v=8","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=3","mu350first":"covers/mu350first.webp?v=4","xl":"covers/xl.webp?v=3","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=3","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=3","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=3","b789yn":"covers/b789yn.webp?v=3","c909":"covers/c909.webp?v=3","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=3","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=3","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=3","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=3","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=3","a321fm":"covers/a321fm.webp?v=3","a21n":"covers/a21n.webp?v=3","b737":"covers/b737.webp?v=3","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=3","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=3","b738":"covers/b738.webp?v=3","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=3","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=3","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=3","b38mfm":"covers/b38mfm.webp?v=3","b38myn":"covers/b38myn.webp?v=3"};
+<script>const posters={"plane":"covers/plane.webp?v=9","business":"covers/business.webp?v=3","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=3","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=9","pod333":"covers/pod333.webp?v=8","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=9","mu350first":"covers/mu350first.webp?v=4","xl":"covers/xl.webp?v=3","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=9","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=9","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=9","b789yn":"covers/b789yn.webp?v=9","c909":"covers/c909.webp?v=9","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=9","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=9","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=9","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=9","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=9","a321fm":"covers/a321fm.webp?v=9","a21n":"covers/a21n.webp?v=9","b737":"covers/b737.webp?v=9","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=9","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=9","b738":"covers/b738.webp?v=9","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=9","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=9","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=9","b38mfm":"covers/b38mfm.webp?v=9","b38myn":"covers/b38myn.webp?v=9"};
 const rowViews={"aura":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"bl3510":{"labels":["正面","椅背","俯视"],"title":"三联座"},"bl3530":{"labels":["正面","椅背","俯视"],"title":"三联座"},"business":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"c100":{"labels":["正面","椅背","俯视"],"title":"三联座"},"cirrus":{"labels":["收屏","侧台与屏框","屏幕半开","展开","中央双座","俯视"],"title":"中央双座 · 反鱼骨"},"cirrus2":{"labels":["收起 · 后视","收起 · 俯视","侧台","半开","展开 · 后视","展开 · 俯视","展开 · 斜视","收起 · 斜视","储物格"],"title":"777 中央双座 · 反鱼骨"},"comacb":{"labels":["正面","中台","椅背","头枕升高"],"title":"并排双座"},"comace":{"labels":["正面","椅背","桌板展开","杯孔与支臂"],"title":"三联座 · 中座加宽"},"economy":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"evolys":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"gray":{"labels":["正面","椅背","俯视"],"title":"三联座"},"graybiz":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220b":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220e":{"labels":["正面","椅背","俯视"],"title":"三联座"},"kky140":{"labels":["正面","中台","椅背"],"title":"并排双座"},"kky421":{"labels":["二联座","三联座","椅背"],"title":"二联与三联座"},"millennium":{"labels":["正面","中台","椅背"],"title":"并排双座"},"miq":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央四联座"},"miq787":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央三联座"},"mu350first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"pinnacle":{"labels":["正面","椅背","俯视"],"title":"三联座"},"pod333":{"labels":["正面","侧台","双座背面","斜后方","后排脚部空间","过道侧"],"title":"中央双座"},"r4400":{"labels":["正面","中台","椅背"],"title":"并排双座"},"recline":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s5751":{"labels":["正面","椅背","俯视"],"title":"三联座"},"s6810":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s6810light":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s7070":{"labels":["正面","中台","椅背"],"title":"并排双座"},"spectrum":{"labels":["正面","椅背","俯视"],"title":"三联座"},"venus":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断"],"title":"中央双座 · 布局示意"},"weber":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"xl":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xl787":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xlopen":{"labels":["入口","双座","屏幕与脚舱","俯视","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"z300":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"zbrown":{"labels":["正面","椅背","俯视"],"title":"中央四联座"}};
 // 依据「修正海压1007」的东上航机队图鉴，机队数据截至 2026 年 12 月 21 日。
 // 宽体篇第 2–8 图，窄体篇第 3–14 图。构型编号沿用各图的编号。
@@ -552,11 +537,7 @@ function home(){
  <img alt="" src="${media[key]}" draggable="false">
  <span class="count">${icon('plane',16)} ${total} 款机型</span>
  <div class="coverLabel"><div><small>${en}</small><h2>${name}</h2></div><span class="go">${icon('arrow',26)}</span></div>
- </a>`).join('')}</div>
- <a class="feature" href="#a330" aria-label="进入 A330-200 360° 互动展示">
- <div class="preview"><img src="${posters.business}" alt=""><img src="${posters.economy}" alt=""></div>
- <div><div class="featuredTitle"><b>A330-200</b><span class="badge">360° 互动</span></div><p>266 座构型 · 公务舱与经济舱</p></div>
- <span class="view"><span>进入体验</span>${icon('arrow',18)}</span></a>`
+ </a>`).join('')}</div>`
 }
 function list(key,focus){
  const [title,en,total]=cats[key]
@@ -632,7 +613,8 @@ function detail(m,v,items){return `<div class="detailHead"><a class="backText" h
 let models=[],active=null,raf=0,last=0
 const count=576, revolution=9600
 const wrapFrame=x=>((Math.round(x)%count)+count)%count
-const revision=key=>key==='pod333'?'?v=8':['mu350first','first'].includes(key)?'?v=4':'?v=3';
+const revision=key=>fleet.some(m=>m.variants.some(v=>v.plane===key))?'?v=9':
+ key==='pod333'?'?v=8':['mu350first','first'].includes(key)?'?v=4':'?v=3';
 // Tracks store premultiplied color above a grayscale matte. Share one GPU
 // compositor across the five viewers and retain the full resolution poster.
 function compositor(){
