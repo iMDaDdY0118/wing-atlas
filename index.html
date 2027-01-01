@@ -612,6 +612,16 @@ const shortAirline={'中国东方航空':'东航','上海航空':'上航','东�
 const makerNames={A:'Airbus',B:'Boeing',C:'COMAC'}
 const paintUrl=(url,key)=>url.split('?')[0]+(key?'?paint='+key:'')
 const paintDialog=$('#paintDialog')
+function preview(key,css=''){
+ return `<img class="${css}" data-preview="${key}" src="assets/previews/${key}.webp" alt="" loading="lazy" draggable="false">`
+}
+// Keep the original still available for incomplete or interrupted downloads.
+document.addEventListener('error',e=>{
+ const img=e.target,key=img.dataset?.preview
+ if(!key)return
+ delete img.dataset.preview
+ img.src=posters[key]
+},true)
 // Each airframe has one source model. Its whole family shares one menu.
 const specialPlanes=liveries.map(p=>{
  const model=fleet.find(m=>m.variants.some(v=>v.plane===p.base))
@@ -633,7 +643,7 @@ function paintMenu(item){
 function showPaints(m){
  const {item}=m
  const cards=item.options.map(p=>`<button type="button" data-paint="${p.key}" aria-pressed="${p.key===item.asset}">
-   <img src="${posters[p.key]}" draggable="false" alt="">
+   ${preview(p.key)}
    <strong>${p.name}</strong><small>${p.reg?'<b>'+p.reg+'</b> · ':''}${p.model}</small>
    ${p.key===item.asset?'<i aria-hidden="true">✓</i>':''}</button>`).join('')
  paintDialog.innerHTML=`<div class="paintHead"><div><h2 id="paintHeading">特殊涂装</h2><p>${item.family} 系列 · ${item.options.length-1} 架</p></div>
@@ -644,6 +654,7 @@ function showPaints(m){
    if(b||e.target===paintDialog)paintDialog.close()
  }
  paintDialog.showModal()
+ setAllPlaying(true)
  const chosen=paintDialog.querySelector('[aria-pressed=true]')
  chosen.focus({preventScroll:true})
  chosen.scrollIntoView({block:'nearest'})
@@ -678,7 +689,7 @@ function selectPaint(m,key){
  }
  history.replaceState(null,'',paintUrl(location.hash,key===item.defaultKey?'':key))
  attachSurface(m)
- refresh()
+ setAllPlaying(true)
 }
 function searchBox(){return `<div class="search">${icon('search',20)}<input id="query" type="search" aria-label="搜索机型、涂装或机号" placeholder="机型或涂装" autocomplete="off"><div id="matches" hidden></div></div>`}
 function home(){
@@ -694,7 +705,7 @@ function list(key,focus){
  return `<div class="headline"><div class="backTitle"><a class="back" href="#home" aria-label="返回首页">${icon('back')}</a><h1>${title}</h1><em>${total} 款机型</em></div>${searchBox()}</div>
  <div class="catalog">${fleet.filter(m=>m.group===key).map(m=>`<a id="m${m.id}" class="tile ready ${m.id===focus?'found':''}" href="${detailUrl(m)}">
  <div class="tileHead"><span>${m.maker}</span><span class="badge">360° 互动</span></div>
- <img class="profile" src="${posters[m.variants[0].plane]}" alt="" draggable="false">
+ ${preview(m.variants[0].plane,'profile')}
  <div class="tileFoot"><div><h2>${m.name}</h2><p>${m.seats} 座</p></div><span class="go">${icon('arrow')}</span></div></a>`).join('')}</div>
  <p class="footnote">座位数按客舱构型列出，点击机型可查看座椅和布局。</p>`
 }
@@ -764,7 +775,7 @@ function choices(m,v){
 }
 function detail(m,v,items){return `<div class="detailHead"><a class="backText" href="#${m.group}">${icon('back',18)} ${cats[m.group][0]}</a>
  ${choices(m,v)}
- <div class="all"><button id="playAll">${icon('play',16)} 全部播放</button><button id="resetAll">${icon('reset',16)} 全部复位</button></div></div>
+ <div class="all"><button id="playAll">${icon('pause',16)} 全部暂停</button><button id="resetAll">${icon('reset',16)} 全部复位</button></div></div>
  <div class="exhibit seats-${v.cabins.length}">${items.map(item=>stage(item,false,m.slug)).join('')}</div>
  <p class="footnote">${v.note}${items[0].options.length>1?'特殊涂装按 '+m.family+' 系列收录，机身与客舱可独立查看。':''}</p>`}
 
@@ -1098,10 +1109,14 @@ function connect(m){
  refresh()
  }
 }
+function setAllPlaying(play){
+ for(const m of models){m.v=0;m.play=play}
+ refresh()
+}
 function bindViewer(m,items){
- models=[...app.querySelectorAll('.stage')].map((root,i)=>({original:root,root,k:root.dataset.key,item:items[i],pos:0,frame:0,v:0,play:false,zoom:1,cache:new Map(),seq:0}))
+ models=[...app.querySelectorAll('.stage')].map((root,i)=>({original:root,root,k:root.dataset.key,item:items[i],pos:0,frame:0,v:0,play:true,zoom:1,cache:new Map(),seq:0}))
  models.forEach(connect)
- $('#playAll').onclick=()=>{const go=!models.every(m=>m.play);models.forEach(m=>{m.v=0;m.play=go});refresh()}
+ $('#playAll').onclick=()=>setAllPlaying(!models.every(m=>m.play))
  $('#resetAll').onclick=()=>{models.forEach(reset);refresh()}
  const airline=$('#airline'),variant=$('#variant')
  const changeCabin=i=>{location.hash=paintUrl(detailUrl(m,i),items[0].paint.reg?items[0].asset:'')}
@@ -1130,6 +1145,7 @@ function route(){
  bindViewer(m,items)
  const requested=seat&&models.find(model=>model.item.asset===seat||model.item.defaultKey===seat)
  if(requested)showBig(requested)
+ else refresh()
  if(focus==='airline'||focus==='variant')document.getElementById(focus)?.focus({preventScroll:true})
  }else app.innerHTML=group==='home'?home():list(group,Number(id))
  bindSearch()
@@ -1142,7 +1158,7 @@ $('#help').onclick=()=>{
  popup.innerHTML=`<div class="corner">${btn('close','关闭')}</div><h2>使用说明</h2>
  <h3>查看机型</h3><p>按宽体或窄体浏览，也可以搜索机型、航空公司或座椅型号。若机型有多个版本，可在详情页上方切换航司和构型。相同座位数也可能搭配不同座椅。</p>
  <h3>选择涂装</h3><p>在机型页点「特殊涂装」，按名称、机号和缩略图选择。一个系列共用一份列表，切换客舱会保留当前涂装。选「标准涂装」可恢复原外观。</p>
- <h3>旋转与放大</h3><p>在飞机或座椅上左右拖动，或用键盘方向键逐帧查看。点播放自动旋转，点复位回到初始角度。右上角的放大按钮可进入单独展示。</p>
+ <h3>旋转与放大</h3><p>进入机型页、切换航司或构型、打开特殊涂装时，飞机和座椅会自动旋转。点「全部暂停」可一起停下，也可单独暂停、左右拖动或用方向键逐帧查看。点复位回到初始角度，点右上角的放大按钮可单独查看。</p>
  <h3>查看座组</h3><p>点座椅卡片上的「看座组」，用箭头按钮或键盘左右键切换视角。手机上也可以左右滑动座组图。</p>
  <h3>图鉴说明</h3><p>本图鉴为非官方展示。机型和座椅参考小红书作者「修正海压1007」的东上航机队系列。特殊涂装仅收录宽体篇第 9–13 图、窄体篇第 15–18 图中的 22 架，按实拍补充细节。三维模型为近似还原。</p>`
  popup.querySelector('button').onclick=()=>popup.close();popup.showModal()
