@@ -612,8 +612,8 @@ const shortAirline={'中国东方航空':'东航','上海航空':'上航','东�
 const makerNames={A:'Airbus',B:'Boeing',C:'COMAC'}
 const paintUrl=(url,key)=>url.split('?')[0]+(key?'?paint='+key:'')
 const paintDialog=$('#paintDialog')
-function preview(key,css=''){
- return `<img class="${css}" data-preview="${key}" src="assets/previews/${key}.webp" alt="" loading="lazy" draggable="false">`
+function paintPreview(key){
+ return `<img data-preview="${key}" src="assets/previews/${key}.webp" alt="" loading="lazy" draggable="false">`
 }
 // Keep the original still available for incomplete or interrupted downloads.
 document.addEventListener('error',e=>{
@@ -643,7 +643,7 @@ function paintMenu(item){
 function showPaints(m){
  const {item}=m
  const cards=item.options.map(p=>`<button type="button" data-paint="${p.key}" aria-pressed="${p.key===item.asset}">
-   ${preview(p.key)}
+   ${paintPreview(p.key)}
    <strong>${p.name}</strong><small>${p.reg?'<b>'+p.reg+'</b> · ':''}${p.model}</small>
    ${p.key===item.asset?'<i aria-hidden="true">✓</i>':''}</button>`).join('')
  paintDialog.innerHTML=`<div class="paintHead"><div><h2 id="paintHeading">特殊涂装</h2><p>${item.family} 系列 · ${item.options.length-1} 架</p></div>
@@ -705,7 +705,7 @@ function list(key,focus){
  return `<div class="headline"><div class="backTitle"><a class="back" href="#home" aria-label="返回首页">${icon('back')}</a><h1>${title}</h1><em>${total} 款机型</em></div>${searchBox()}</div>
  <div class="catalog">${fleet.filter(m=>m.group===key).map(m=>`<a id="m${m.id}" class="tile ready ${m.id===focus?'found':''}" href="${detailUrl(m)}">
  <div class="tileHead"><span>${m.maker}</span><span class="badge">360° 互动</span></div>
- ${preview(m.variants[0].plane,'profile')}
+ <img class="profile" src="${posters[m.variants[0].plane]}" alt="" loading="lazy" draggable="false">
  <div class="tileFoot"><div><h2>${m.name}</h2><p>${m.seats} 座</p></div><span class="go">${icon('arrow')}</span></div></a>`).join('')}</div>
  <p class="footnote">座位数按客舱构型列出，点击机型可查看座椅和布局。</p>`
 }
