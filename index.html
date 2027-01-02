@@ -4,6 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f8fb">
 <title>翼览 · 东上航机队图鉴</title>
+<script>
+const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};
+if(!location.hash||location.hash==='#home'){
+ for(const href of Object.values(media)){
+  const link=document.createElement('link')
+  link.rel='preload';link.as='image';link.href=href
+  document.head.append(link)
+ }
+}
+</script>
 <style>*{box-sizing:border-box}
 :root{--navy:#132946;--blue:#185cd2;--muted:#626f84;--border:#e1e6ed;--bg:#f6f8fb;--side:clamp(28px,6vw,108px);--gap:clamp(18px,1.8vw,30px);--radius:23px;color:var(--navy);font-family:Inter,Arial,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p{margin:0}
@@ -82,6 +92,10 @@ h2{font-size:24px}
 #playAll{color:white;background:var(--blue);border-color:var(--blue)}
 .exhibit{gap:20px}
 .stage{isolation:isolate;position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid #dfe6f1;background:linear-gradient(125deg,#fff 10%,#f4f7fb 90%);height:clamp(288px,32vh,390px)}
+.stage>progress{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:4px;border:0;appearance:none;background:#dce8fc;accent-color:var(--blue);pointer-events:none}
+.stage>progress::-webkit-progress-bar{background:#dce8fc}
+.stage>progress::-webkit-progress-value{background:var(--blue)}
+.stage>progress::-moz-progress-bar{background:var(--blue)}
 .plane{grid-column:1/-1;background:linear-gradient(125deg,#f1f6fc,#ccdef2 80%,#c2d7f0);height:clamp(310px,39vh,495px)}
 .spin{position:absolute;inset:0;display:grid;place-items:center;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-4px;overflow:hidden}
 .spin:active{cursor:grabbing}
@@ -426,9 +440,8 @@ body:has(dialog[open]){overflow:hidden}
 <main id="app" class="wrap"></main>
 <dialog id="popup"></dialog>
 <dialog id="paintDialog" aria-labelledby="paintHeading"></dialog>
-<script>const media={"wide":"covers/wide.webp","narrow":"covers/narrow.webp"};</script>
-<script>const posters={"plane":"covers/plane.webp?v=9","pod333":"covers/pod333.webp?v=8","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=13","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=9","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=9","mu350first":"covers/mu350first.webp?v=4","xl":"covers/xl.webp?v=3","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=9","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=9","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=11","b789yn":"covers/b789yn.webp?v=9","c909":"covers/c909.webp?v=9","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=9","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=9","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=9","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=9","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=9","a21n":"covers/a21n.webp?v=9","b737":"covers/b737.webp?v=9","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=11","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=9","b738":"covers/b738.webp?v=9","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=11","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=9","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=9","b38mfm":"covers/b38mfm.webp?v=11","b38myn":"covers/b38myn.webp?v=9","p5949":"covers/p5949.webp?v=12","p5931":"covers/p5931.webp?v=12","p5943":"covers/p5943.webp?v=12","p5920":"covers/p5920.webp?v=12","p5937":"covers/p5937.webp?v=12","p5969":"covers/p5969.webp?v=12","p5976":"covers/p5976.webp?v=12","p7349":"covers/p7349.webp?v=12","p7882":"covers/p7882.webp?v=12","p2002":"covers/p2002.webp?v=12","p1111":"covers/p1111.webp?v=12","p919a":"covers/p919a.webp?v=12","p8977":"covers/p8977.webp?v=12","p8976":"covers/p8976.webp?v=12","p6635":"covers/p6635.webp?v=12","p8119":"covers/p8119.webp?v=12","p9942":"covers/p9942.webp?v=12","p8393":"covers/p8393.webp?v=12","p1316":"covers/p1316.webp?v=12","p1317":"covers/p1317.webp?v=12","p5809":"covers/p5809.webp?v=12","p1790":"covers/p1790.webp?v=12"};
-const rowViews={"aura":{"labels":["正面","中央扶手","双座背面","斜后方","过道侧","中台与控制键"],"title":"中央双座"},"bl3510":{"labels":["正面","椅背","俯视"],"title":"三联座"},"bl3530":{"labels":["正面","椅背","俯视"],"title":"三联座"},"c100":{"labels":["正面","椅背","俯视"],"title":"三联座"},"cirrus":{"labels":["收屏","侧台与屏框","屏幕半开","展开","中央双座","俯视"],"title":"中央双座 · 反鱼骨"},"cirrus2":{"labels":["收起 · 后视","收起 · 俯视","侧台","半开","展开 · 后视","展开 · 俯视","展开 · 斜视","收起 · 斜视","储物格"],"title":"777 中央双座 · 反鱼骨"},"comacb":{"labels":["正面","中台","椅背","头枕升高"],"title":"并排双座"},"comace":{"labels":["正面","椅背","桌板展开","杯孔与支臂"],"title":"三联座 · 中座加宽"},"economy":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"evolys":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"gray":{"labels":["正面","椅背","俯视"],"title":"三联座"},"graybiz":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220b":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220e":{"labels":["正面","椅背","俯视"],"title":"三联座"},"kky140":{"labels":["正面","中台","椅背"],"title":"并排双座"},"kky421":{"labels":["二联座","三联座","椅背"],"title":"二联与三联座"},"millennium":{"labels":["正面","中台","椅背"],"title":"并排双座"},"miq":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央四联座"},"miq787":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央三联座"},"mu350first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"pinnacle":{"labels":["正面","椅背","俯视"],"title":"三联座"},"pod333":{"labels":["正面","侧台","双座背面","斜后方","后排脚部空间","过道侧"],"title":"中央双座"},"r4400":{"labels":["正面","中台","椅背"],"title":"并排双座"},"recline":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s5751":{"labels":["正面","椅背","俯视"],"title":"三联座"},"s6810":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s6810light":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s7070":{"labels":["正面","中台","椅背"],"title":"并排双座"},"spectrum":{"labels":["正面","椅背","俯视"],"title":"三联座"},"venus":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断"],"title":"中央双座 · 布局示意"},"weber":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"xl":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xl787":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xlopen":{"labels":["入口","双座","屏幕与脚舱","俯视","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"z300":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"zbrown":{"labels":["正面","椅背","俯视"],"title":"中央四联座"}};
+<script>const posters={"plane":"covers/plane.webp?v=9","pod333":"covers/pod333.webp?v=8","economy":"covers/economy.webp?v=3","aura":"covers/aura.webp?v=13","weber":"covers/weber.webp?v=3","cirrus":"covers/cirrus.webp?v=3","z300":"covers/z300.webp?v=3","a333":"covers/a333.webp?v=9","evolys":"covers/evolys.webp?v=3","xlopen":"covers/xlopen.webp?v=3","zbrown":"covers/zbrown.webp?v=3","a359":"covers/a359.webp?v=9","mu350first":"covers/mu350first.webp?v=15","xl":"covers/xl.webp?v=15","miq":"covers/miq.webp?v=3","pinnacle":"covers/pinnacle.webp?v=3","b77w":"covers/b77w.webp?v=9","venus":"covers/venus.webp?v=3","cirrus2":"covers/cirrus2.webp?v=3","b789":"covers/b789.webp?v=9","first":"covers/first.webp?v=4","xl787":"covers/xl787.webp?v=3","b789fm":"covers/b789fm.webp?v=11","b789yn":"covers/b789yn.webp?v=9","c909":"covers/c909.webp?v=9","kky421":"covers/kky421.webp?v=3","c919":"covers/c919.webp?v=9","comacb":"covers/comacb.webp?v=3","comace":"covers/comace.webp?v=3","a319":"covers/a319.webp?v=9","r4400":"covers/r4400.webp?v=3","bl3510":"covers/bl3510.webp?v=3","graybiz":"covers/graybiz.webp?v=3","gray":"covers/gray.webp?v=3","a320":"covers/a320.webp?v=9","millennium":"covers/millennium.webp?v=3","spectrum":"covers/spectrum.webp?v=3","a20n":"covers/a20n.webp?v=9","bl3530":"covers/bl3530.webp?v=3","jt220b":"covers/jt220b.webp?v=3","jt220e":"covers/jt220e.webp?v=3","a321":"covers/a321.webp?v=9","a21n":"covers/a21n.webp?v=9","b737":"covers/b737.webp?v=9","s6810":"covers/s6810.webp?v=3","s5751":"covers/s5751.webp?v=3","b737fm":"covers/b737fm.webp?v=11","s7070":"covers/s7070.webp?v=3","c100":"covers/c100.webp?v=3","b737yn":"covers/b737yn.webp?v=9","b738":"covers/b738.webp?v=9","s6810light":"covers/s6810light.webp?v=3","b738fm":"covers/b738fm.webp?v=11","recline":"covers/recline.webp?v=3","b738yn":"covers/b738yn.webp?v=9","kky140":"covers/kky140.webp?v=3","b38m":"covers/b38m.webp?v=9","b38mfm":"covers/b38mfm.webp?v=11","b38myn":"covers/b38myn.webp?v=9","p5949":"covers/p5949.webp?v=12","p5931":"covers/p5931.webp?v=12","p5943":"covers/p5943.webp?v=12","p5920":"covers/p5920.webp?v=12","p5937":"covers/p5937.webp?v=12","p5969":"covers/p5969.webp?v=12","p5976":"covers/p5976.webp?v=12","p7349":"covers/p7349.webp?v=12","p7882":"covers/p7882.webp?v=12","p2002":"covers/p2002.webp?v=12","p1111":"covers/p1111.webp?v=12","p919a":"covers/p919a.webp?v=12","p8977":"covers/p8977.webp?v=12","p8976":"covers/p8976.webp?v=12","p6635":"covers/p6635.webp?v=12","p8119":"covers/p8119.webp?v=12","p9942":"covers/p9942.webp?v=12","p8393":"covers/p8393.webp?v=12","p1316":"covers/p1316.webp?v=12","p1317":"covers/p1317.webp?v=12","p5809":"covers/p5809.webp?v=12","p1790":"covers/p1790.webp?v=12"};
+const rowViews={"aura":{"labels":["正面","中央扶手","双座背面","斜后方","过道侧","中台与控制键"],"title":"中央双座"},"bl3510":{"labels":["正面","椅背","俯视"],"title":"三联座"},"bl3530":{"labels":["正面","椅背","俯视"],"title":"三联座"},"c100":{"labels":["正面","椅背","俯视"],"title":"三联座"},"cirrus":{"labels":["收屏","侧台与屏框","屏幕半开","展开","中央双座","俯视"],"title":"中央双座 · 反鱼骨"},"cirrus2":{"labels":["收起 · 后视","收起 · 俯视","侧台","半开","展开 · 后视","展开 · 俯视","展开 · 斜视","收起 · 斜视","储物格"],"title":"777 中央双座 · 反鱼骨"},"comacb":{"labels":["正面","中台","椅背","头枕升高"],"title":"并排双座"},"comace":{"labels":["正面","椅背","桌板展开","杯孔与支臂"],"title":"三联座 · 中座加宽"},"economy":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"evolys":{"labels":["正面","侧台","双座背面","斜后方"],"title":"中央双座"},"first":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","展开桌板","对坐俯视"],"title":"首排中央双座 · 布局示意"},"gray":{"labels":["正面","椅背","俯视"],"title":"三联座"},"graybiz":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220b":{"labels":["正面","中台","椅背"],"title":"并排双座"},"jt220e":{"labels":["正面","椅背","俯视"],"title":"三联座"},"kky140":{"labels":["正面","中台","椅背"],"title":"并排双座"},"kky421":{"labels":["二联座","三联座","椅背"],"title":"二联与三联座"},"millennium":{"labels":["正面","中台","椅背"],"title":"并排双座"},"miq":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央四联座"},"miq787":{"labels":["正面","共用扶手","后排视角","腿托展开"],"title":"中央三联座"},"mu350first":{"labels":["入口","双座","屏幕与闭合平台","俯视","关门","升起隔断","展开桌板","会客桌俯视","闭合平台近景"],"title":"首排中央双座 · 布局示意"},"pinnacle":{"labels":["正面","椅背","俯视"],"title":"三联座"},"pod333":{"labels":["正面","侧台","双座背面","斜后方","后排脚部空间","过道侧"],"title":"中央双座"},"r4400":{"labels":["正面","中台","椅背"],"title":"并排双座"},"recline":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s5751":{"labels":["正面","椅背","俯视"],"title":"三联座"},"s6810":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s6810light":{"labels":["正面","中台","椅背"],"title":"并排双座"},"s7070":{"labels":["正面","中台","椅背"],"title":"并排双座"},"spectrum":{"labels":["正面","椅背","俯视"],"title":"三联座"},"venus":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断"],"title":"中央双座 · 布局示意"},"weber":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"xl":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视","中央隔断近景","过道侧门板"],"title":"中央双座 · 布局示意"},"xl787":{"labels":["入口","双座","屏幕与脚舱","俯视","关门","升起隔断","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"xlopen":{"labels":["入口","双座","屏幕与脚舱","俯视","前后两排","交错俯视"],"title":"中央双座 · 布局示意"},"z300":{"labels":["正面","椅背","俯视"],"title":"中央四联座"},"zbrown":{"labels":["正面","椅背","俯视"],"title":"中央四联座"}};
 // 依据「修正海压1007」的东上航机队图鉴，机队数据截至 2026 年 12 月 21 日。
 // 宽体篇第 2–8 图，窄体篇第 3–14 图。构型编号沿用各图的编号。
 // 同一航司的同一构型可能有多种座椅产品，用航司、构型编号与座椅版本共同区分。
@@ -613,6 +626,7 @@ const makerNames={A:'Airbus',B:'Boeing',C:'COMAC'}
 const paintUrl=(url,key)=>url.split('?')[0]+(key?'?paint='+key:'')
 const paintDialog=$('#paintDialog')
 function paintPreview(key){
+ if(mobileMode)return `<img src="${posters[key]}" alt="" loading="lazy" draggable="false">`
  return `<img data-preview="${key}" src="assets/previews/${key}.webp" alt="" loading="lazy" draggable="false">`
 }
 // Keep the original still available for incomplete or interrupted downloads.
@@ -654,7 +668,7 @@ function showPaints(m){
    if(b||e.target===paintDialog)paintDialog.close()
  }
  paintDialog.showModal()
- setAllPlaying(true)
+ if(!mobileMode)setAllPlaying(true)
  const chosen=paintDialog.querySelector('[aria-pressed=true]')
  chosen.focus({preventScroll:true})
  chosen.scrollIntoView({block:'nearest'})
@@ -672,6 +686,8 @@ function selectPaint(m,key){
  if(!p||item.asset===key)return
  dispose(m)
  m.closed=false
+ // A paused paint change can use its original still without a new MP4.
+ if(mobileMode&&!m.play){m.pos=m.v=0;m.dirty=false}
  item.paint=p;item.asset=key
  for(const root of new Set([m.original,m.root])){
    root.dataset.asset=key
@@ -689,7 +705,8 @@ function selectPaint(m,key){
  }
  history.replaceState(null,'',paintUrl(location.hash,key===item.defaultKey?'':key))
  attachSurface(m)
- setAllPlaying(true)
+ if(mobileMode)refresh()
+ else setAllPlaying(true)
 }
 function searchBox(){return `<div class="search">${icon('search',20)}<input id="query" type="search" aria-label="搜索机型、涂装或机号" placeholder="机型或涂装" autocomplete="off"><div id="matches" hidden></div></div>`}
 function home(){
@@ -757,7 +774,7 @@ function stage(item,large=false,slug){
  <div class="stageInfo"><h2>${name}</h2><p>${plane?cabinLabel(item):type}</p>
  <div class="spec"><b>${count} 座</b><span>${layout}</span>${feature?`<span>${feature}</span>`:''}</div>
  ${plane?`<div class="paintCaption" aria-live="polite">${paintCaption(item.paint)}</div>`:''}</div>
- <div class="spin" tabindex="0" role="slider" aria-label="${name}，左右拖动旋转" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img src="${posters[asset]}" alt="${name}${plane?'，'+item.paint.name:''}旋转模型" draggable="false"></div>
+ <div class="spin" tabindex="0" role="slider" aria-label="${name}，左右拖动旋转" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img fetchpriority="high" src="${posters[asset]}" alt="${name}${plane?'，'+item.paint.name:''}旋转模型" draggable="false"></div>
  <div class="corner">${large?btn('close','退出放大'):btn('expand','放大查看'+name)}</div>
  <div class="tools">${btn('play','自动旋转')}${btn('reset','复位')}${large?btn('minus','缩小')+btn('plus','放大'):''}
  ${hasRows?`<button class="rowButton" data-do="rows" data-row="${rowKey}" aria-haspopup="dialog" aria-label="看座组，${name}">看座组</button>`:''}</div>
@@ -785,7 +802,17 @@ const wrapFrame=x=>((Math.round(x)%count)+count)%count
 const revision=key=>liveries.some(p=>p.key===key)?'?v=12':
  key.endsWith('fm')?'?v=11':
  fleet.some(m=>m.variants.some(v=>v.plane===key))?'?v=9':
- key==='aura'?'?v=13':key==='pod333'?'?v=8':['mu350first','first'].includes(key)?'?v=4':'?v=3';
+ ['mu350first','xl'].includes(key)?'?v=15':
+ key==='aura'?'?v=13':key==='pod333'?'?v=8':key==='first'?'?v=4':'?v=3';
+// Some mobile browsers do not expose connection type. Include phones in
+// landscape without changing behaviour when a desktop window is resized.
+const connection=navigator.connection
+const mobileMode=new URLSearchParams(location.search).get('lite')==='1' ||
+ matchMedia('(max-width:680px), (pointer:coarse) and (max-width:1024px)').matches ||
+ connection?.saveData || connection?.type==='cellular' || ['slow-2g','2g','3g'].includes(connection?.effectiveType)
+// Keep the most recent compressed rotations across cabin and paint changes.
+const recentTurns=new Map()
+
 // Tracks store premultiplied color above a grayscale matte. Share one GPU
 // compositor across the five viewers and retain the full resolution poster.
 function compositor(){
@@ -816,11 +843,12 @@ function compositor(){
    return true
  }
 }
-let composite=compositor(),cpu
+let composite,cpu
 function videoImage(ctx,v){
  const w=v.videoWidth,h=v.videoHeight/2
  if(!w||!h||v.readyState<2)return false
  ctx.globalCompositeOperation='copy'
+ if(composite===undefined)composite=compositor()
  if(composite){
    try{if(composite(ctx,v,w,h))return true}catch{}
    composite=null
@@ -839,12 +867,14 @@ function videoImage(ctx,v){
 function showFrame(m,i){
  if(m.closed||!m.ctx.canvas.isConnected)return
  const canvas=m.ctx.canvas
- if(i===0){
+ const still=mobileMode&&i===0
+ if(i===0&&!still){
    if(!m.poster.complete||!m.poster.naturalWidth)return
    m.ctx.globalCompositeOperation='copy'
    m.ctx.drawImage(m.poster,0,0,canvas.width,canvas.height)
- }else if(!videoImage(m.ctx,m.video))return
- canvas.dataset.frame=i;canvas.hidden=false;m.poster.hidden=true
+ }else if(i!==0&&(!m.video||!videoImage(m.ctx,m.video)))return
+ // The original WebP is sharper than a video-sized canvas when zoomed.
+ canvas.dataset.frame=i;canvas.hidden=still;m.poster.hidden=!still
  m.spin.setAttribute('aria-valuenow',Math.round(i*360/count))
  // The poster can finish loading after a failed MP4 request. It only proves
  // that the still image works; keep the retry control for the turntable.
@@ -854,61 +884,97 @@ function loadTurn(m){
  const v=m.video=document.createElement('video')
  const src='turn/'+m.item.asset+'.mp4'+revision(m.item.asset)
  v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto'
- const valid=()=>!m.closed&&m.video===v
+ const valid=()=>!m.closed&&!m.failed&&m.video===v
  const cancel=()=>{clearTimeout(m.loadTimer);m.loadTimer=null}
+ const finish=()=>{cancel();m.progress?.remove();m.progress=null}
  const failure=()=>{
   if(!valid())return
-  cancel()
+  finish()
+  recentTurns.delete(src)
   m.abort?.abort()
-  m.v=0;m.play=false
-  if(!m.root.querySelector('.retry'))m.root.insertAdjacentHTML('beforeend','<button class="retry" data-do="retry">加载失败，点此重试</button>')
+  m.resume=m.play;m.v=0;m.play=false;m.failed=true
   refresh()
+ }
+ const open=blob=>{
+  cancel()
+  recentTurns.delete(src)
+  recentTurns.set(src,blob)
+  if(recentTurns.size>8)recentTurns.delete(recentTurns.keys().next().value)
+  v.src=m.url=URL.createObjectURL(blob)
+  m.loadTimer=setTimeout(failure,9000)
  }
  // Complete local blobs allow arbitrary-angle seeking even when the server
  // does not support Range. Retry a stalled response once, bypassing its cache.
  const download=async(retry=false)=>{
   if(!valid())return
   const controller=m.abort=new AbortController()
-  m.loadTimer=setTimeout(()=>{
+  const stalled=()=>{
    if(!valid()||controller!==m.abort)return
    controller.abort()
    if(retry)failure()
    else download(true)
-  },retry?24000:10000)
+  }
+  const watch=()=>{cancel();m.loadTimer=setTimeout(stalled,retry?24000:10000)}
+  watch()
   try{
-   const r=await fetch(src,{signal:controller.signal,cache:retry?'reload':'default',priority:active===m?'high':'auto'})
+   const r=await fetch(src,{signal:controller.signal,cache:retry?'reload':'default',priority:active===m?'high':mobileMode?'low':'auto'})
    if(!r.ok)throw Error('media')
-   const blob=await r.blob()
-   if(!valid()||controller.signal.aborted)return
-   cancel()
-   v.src=m.url=URL.createObjectURL(blob)
-   m.loadTimer=setTimeout(failure,9000)
+   // Only time out a connection that stopped delivering bytes. A slow
+   // transfer can legitimately take longer than the initial 10 seconds.
+   const reader=r.body?.getReader()
+   let blob
+   if(reader){
+    const total=Number(r.headers.get('content-length')),chunks=[]
+    let bytes=0
+    while(true){
+     const {done,value}=await reader.read()
+     if(!valid()||controller.signal.aborted)return
+     if(done)break
+     watch()
+     chunks.push(value)
+     bytes+=value.byteLength
+     if(total&&m.progress)m.progress.value=bytes/total
+    }
+    blob=new Blob(chunks,{type:'video/mp4'})
+   }else blob=await r.blob()
+   if(valid()&&!controller.signal.aborted)open(blob)
   }catch{if(!controller.signal.aborted)failure()}
  }
  v.onerror=failure
  v.onloadedmetadata=()=>{if(valid()&&m.frame>0)seek(m)}
- v.onloadeddata=()=>{if(valid()){cancel();m.frame=-1;draw(m);refresh()}}
+ v.onloadeddata=()=>{if(valid()){finish();m.frame=-1;draw(m);refresh()}}
  v.oncanplay=()=>{if(valid()&&m.play&&v.paused)refresh()}
  v.onseeked=()=>{
    if(!valid()||v.seeking)return
-   cancel()
+   finish()
    // A play request can arrive while seeking has lowered readyState to 1.
    if(m.play){if(v.paused)refresh();return}
    const i=wrapFrame(Math.floor(v.currentTime*60+.001))
    if(m.frame!==0)showFrame(m,i)
    if(i!==m.frame)seek(m)
  }
- // A diagram link opens one enlarged seat during route setup. Fetch that
- // seat now and defer its hidden siblings until the viewer is closed.
- m.startDownload=()=>{
-  if(!valid()||m.abort||(active&&active!==m))return
-  m.startDownload=null
-  download()
+ if(recentTurns.has(src))return open(recentTurns.get(src))
+ if(mobileMode){
+  m.progress=document.createElement('progress')
+  m.progress.setAttribute('aria-label','正在加载旋转动画')
+  m.root.append(m.progress)
  }
- queueMicrotask(m.startDownload)
+ download()
+}
+function retryTurn(m){
+ const resume=m.resume||m.play||!wrapFrame(m.pos)
+ dispose(m)
+ m.closed=false
+ m.play=resume
+ m.frame=-1
+ draw(m)
 }
 function dispose(m){
- m.closed=true;m.startDownload=null;clearTimeout(m.loadTimer);m.loadTimer=null;m.abort?.abort();m.abort=null
+ clearTimeout(m.posterTimer);m.waitingForPoster=false
+ m.closed=true;clearTimeout(m.loadTimer);m.loadTimer=null;m.abort?.abort();m.abort=null
+ m.failed=m.resume=false;m.progress?.remove();m.progress=null
+ m.root.querySelector('.retry')?.remove()
+ if(m.original!==m.root)m.original.querySelector('.retry')?.remove()
  const v=m.video
  if(v){
    v.onloadedmetadata=v.oncanplay=null
@@ -929,7 +995,8 @@ function draw(m){
  if(i===m.frame)return
  m.frame=i
  if(!i)showFrame(m,0)
- if(!m.play){m.video.pause();seek(m)}
+ else if(!m.video)loadTurn(m)
+ if(!m.play&&m.video){m.video.pause();seek(m)}
 }
 function attachSurface(m){
  m.spin=m.root.querySelector('.spin')
@@ -941,18 +1008,42 @@ function attachSurface(m){
    m.spin.append(canvas)
  }
  m.ctx=canvas.getContext('2d')
- if(!m.video)loadTurn(m)
- poster.onload=()=>{if(poster===m.poster&&m.frame===0)showFrame(m,0)}
+ if(m.progress)m.root.append(m.progress)
+ // Give the small original stills a head start on mobile. Release the
+ // queue on errors as well, and never let one stalled poster block playback.
+ clearTimeout(m.posterTimer)
+ m.waitingForPoster=mobileMode&&!poster.complete
+ const ready=()=>{
+  if(poster!==m.poster||m.closed)return
+  if(m.frame===0)showFrame(m,0)
+  if(!m.waitingForPoster)return
+  clearTimeout(m.posterTimer);m.waitingForPoster=false
+  refresh()
+ }
+ poster.onload=poster.onerror=ready
+ if(m.waitingForPoster)m.posterTimer=setTimeout(ready,2000)
  m.frame=wrapFrame(m.pos)
  showFrame(m,m.frame)
 }
 function refresh(){
+ // Start the aircraft and first seat together, then fill each free slot.
+ // A direct link or manual seek takes priority over background downloads.
+ const waiting=models.some(m=>m.waitingForPoster&&(!active||active===m))
+ let slots=mobileMode?2-models.filter(m=>m.progress).length:Infinity
  for(const m of models){
+   // A direct link can open just one enlarged seat. Its hidden siblings
+   // should not compete for bandwidth, even on an autoplaying desktop.
+   const visible=!document.hidden&&(!active||active===m)
+   if(visible&&m.play&&m.failed)retryTurn(m)
+   if(visible&&!m.video&&(m.frame>0||m.play&&!waiting&&(slots>0||active===m))){
+    loadTurn(m)
+    if(m.progress)slots--
+   }
    const v=m.video
-   m.startDownload?.()
-   if(m.play&&!document.hidden&&(!active||active===m)){
-     if(v.readyState>=2&&v.paused)v.play().catch(e=>{if(!m.closed&&m.video===v&&e.name!=='AbortError'){m.play=false;refresh()}})
-   }else v.pause()
+   if(m.failed&&!m.root.querySelector('.retry'))m.root.insertAdjacentHTML('beforeend','<button class="retry" data-do="retry">加载失败，点此重试</button>')
+   if(m.play&&visible){
+     if(v?.readyState>=2&&v.paused)v.play().catch(e=>{if(!m.closed&&m.video===v&&e.name!=='AbortError'){m.play=false;refresh()}})
+   }else v?.pause()
    const b=m.root.querySelector('[data-do=play]')
    b.innerHTML=icon(m.play?'pause':'play',17)
    b.setAttribute('aria-label',b.title=m.play?'暂停':'自动旋转')
@@ -969,8 +1060,8 @@ function tick(now){
  for(const m of models){
    if(active&&active!==m)continue
    if(m.dirty){m.dirty=false;draw(m);on=true}
-   else if(m.play){
-     if(!m.video.paused&&m.video.readyState>=2){
+   else if(m.play&&m.video?.readyState>=2){
+     if(!m.video.paused){
        m.pos=wrapFrame(Math.floor(m.video.currentTime*60))
        if(m.pos!==m.frame){m.frame=m.pos;showFrame(m,m.frame)}
      }
@@ -1024,7 +1115,7 @@ function showRows(key,item){
    }
    img.hidden=false
    img.alt=title+'，'+labels[index]
-   img.src=`assets/rows/${key}-${movie?index-1:index}.webp`+(key==='aura'?'?v=13':'')
+   img.src=`assets/rows/${key}-${movie?index-1:index}.webp`+(key==='aura'?'?v=13':['mu350first','xl'].includes(key)?'?v=15':'')
  }
  img.onerror=()=>{img.hidden=true;retry.hidden=false}
  retry.onclick=()=>show(index)
@@ -1064,22 +1155,31 @@ popup.onclick=e=>{if(e.target===popup)popup.close()}
 function connect(m){
  attachSurface(m)
  const el=m.spin
- let x=0,t=0,travel=0,scale=1
+ let x=0,y=0,t=0,travel=0,scale=1
  el.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return
  scale=count/Math.max(305,el.clientWidth*.83)
- m.drag=true;m.play=false;m.v=0;x=e.clientX;travel=0;t=e.timeStamp
- el.setPointerCapture(e.pointerId);refresh()
+ m.drag=true;m.v=0;x=e.clientX;y=e.clientY;travel=0;t=e.timeStamp
+ el.setPointerCapture(e.pointerId)
+ if(!mobileMode||e.pointerType!=='touch'){m.play=false;refresh()}
  }
  el.onpointermove=e=>{
  if(!m.drag||!e.isPrimary)return
  const dx=e.clientX-x
+ // Ignore small sideways drift during a tap or a vertical page scroll.
+ if(mobileMode&&e.pointerType==='touch'&&!travel&&Math.abs(dx)<Math.max(6,Math.abs(e.clientY-y)))return
+ if(m.play){m.play=false;refresh()}
  const d=dx*scale
  m.pos+=d;travel+=Math.abs(dx)
  m.v=Math.max(-.4,Math.min(.4,.6*m.v+.4*d/Math.max(4,e.timeStamp-t)))
  t=e.timeStamp;x=e.clientX;m.dirty=true
  if(!raf)raf=requestAnimationFrame(tick)
  }
+ // A horizontal spin already has its own inertia. Avoid a second browser
+ // fling that can swallow the next tap. Leave scrolling and pinching native.
+ if(mobileMode)el.addEventListener('touchmove',e=>{
+  if(e.cancelable&&e.touches.length===1&&m.drag&&travel)e.preventDefault()
+ },{passive:false})
  el.onlostpointercapture=e=>{
  m.drag=false
  if(e.timeStamp-t>90||travel<8||matchMedia('(prefers-reduced-motion: reduce)').matches)m.v=0
@@ -1104,7 +1204,7 @@ function connect(m){
  if(a==='expand')showBig(m)
  if(a==='rows')showRows(e.target.closest('button').dataset.row,m.item)
  if(a==='close')popup.close()
- if(a==='retry'){dispose(m);m.closed=false;m.root.querySelector('.retry')?.remove();loadTurn(m);m.frame=-1;draw(m)}
+ if(a==='retry')retryTurn(m)
  if(a==='plus'||a==='minus')zoom(m.zoom+(a==='plus'?.2:-.2))
  refresh()
  }
@@ -1159,7 +1259,7 @@ $('#help').onclick=()=>{
  popup.innerHTML=`<div class="corner">${btn('close','关闭')}</div><h2>使用说明</h2>
  <h3>查看机型</h3><p>按宽体或窄体浏览，也可以搜索机型、航空公司或座椅型号。若机型有多个版本，可在详情页上方切换航司和构型。相同座位数也可能搭配不同座椅。</p>
  <h3>选择涂装</h3><p>在机型页点「特殊涂装」，按名称、机号和缩略图选择。一个系列共用一份列表，切换客舱会保留当前涂装。选「标准涂装」可恢复原外观。</p>
- <h3>旋转与放大</h3><p>进入机型页、切换航司或构型、打开特殊涂装时，飞机和座椅会自动旋转。点「全部暂停」可一起停下，也可单独暂停、左右拖动或用方向键逐帧查看。点复位回到初始角度，点右上角的放大按钮可单独查看。</p>
+ <h3>旋转与放大</h3><p>${mobileMode?'进入机型页或切换航司、构型时，会先显示高清静图。飞机和座椅会在各自加载完成后自动旋转。':'进入机型页、切换航司或构型、打开特殊涂装时，飞机和座椅会自动旋转。'}点「全部暂停」可一起停下，也可单独暂停、左右拖动或用方向键逐帧查看。点复位回到初始角度，点右上角的放大按钮可单独查看。</p>
  <h3>查看座组</h3><p>点座椅卡片上的「看座组」，用箭头按钮或键盘左右键切换视角。手机上也可以左右滑动座组图。</p>
  <h3>图鉴说明</h3><p>本图鉴为非官方展示。机型和座椅参考小红书作者「修正海压1007」的东上航机队系列。特殊涂装仅收录宽体篇第 9–13 图、窄体篇第 15–18 图中的 22 架，按实拍补充细节。三维模型为近似还原。</p>`
  popup.querySelector('button').onclick=()=>popup.close();popup.showModal()
